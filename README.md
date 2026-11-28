@@ -27,7 +27,7 @@ By [Nader Alzghoul (NJ-Burrito)](https://nj-burrito.github.io/) · [Website](htt
 > 🚀 **Start:** five lines in a terminal. [Go ↓](#start)\
 > 🧰 **You bring:** Claude Code, an NVIDIA GPU, your own fonts and characters.
 
-> ملخص بالعربية: Story-Wrap أداة مفتوحة المصدر تعمل مع Claude Code، تحوّل فكرتك إلى ريل قصصي متحرك: نص، صوت، رسوم، مؤثرات، ثم نشر. مجانية برخصة MIT، وعليك أن تحضر Claude Code وبطاقة رسومية وخطوطك وشخصياتك. المستودع يحتوي الأداة فقط؛ حلقاتك وخطوطك وصوتياتك وبياناتك تبقى عندك. تحتاج سطر الأوامر وClaude Code، فهذه أداة وليست محررًا بالنقر.
+> ملخص بالعربية: Story-Wrap أداة مفتوحة المصدر تعمل مع Claude Code، تحوّل فكرتك إلى ريل قصصي متحرك: نص، صوت، رسوم، مؤثرات، ثم نشر. مجانية برخصة MIT، وعليك أن تحضر Claude Code وبطاقة رسومية وخطوطك وشخصياتك. المستودع يحتوي الأداة فقط؛ حلقاتك وخطوطك وصوتياتك وبياناتك تبقى عندك. تحتاج سطر الأوامر وClaude Code، فهذه أداة وليست محررًا بالنقر. وللمراجع ذات الصلة بأسلوب الأفلام، راجع [قسم «Related / style references»](#related): نربط بمكتبة Lemo-Opuscar فقط دون نسخ أي شيء إلى هذا المستودع، ووصفات الأسلوب فيها مرخّصة CC BY-NC 4.0.
 
 🧭 **Jump to:** [Start](#start) · [Pipeline](#pipeline) · [Why it is safe](#safe) · [Requirements](#requirements) · [Layout](#layout) · [Made with it](#example) · [Licence](#licence) · [More tools](#more)
 
