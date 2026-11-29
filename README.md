@@ -39,11 +39,23 @@ By [Nader Alzghoul (NJ-Burrito)](https://nj-burrito.github.io/) · [Website](htt
 
 ## 🚀 Start · ⏱️ 5 lines
 
+In Bash:
+
 ```bash
 git clone https://github.com/NJ-Burrito/Story-Wrap
 cd Story-Wrap
 mkdir -p ~/.config/story-wrap
 cp config/story-wrap.example.env ~/.config/story-wrap/story-wrap.env
+uv run tools/daily.py --help
+```
+
+In PowerShell:
+
+```powershell
+git clone https://github.com/NJ-Burrito/Story-Wrap
+Set-Location Story-Wrap
+New-Item -ItemType Directory -Force "$HOME\.config\story-wrap" | Out-Null
+Copy-Item config/story-wrap.example.env "$HOME\.config\story-wrap\story-wrap.env"
 uv run tools/daily.py --help
 ```
 
