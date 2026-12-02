@@ -12,6 +12,11 @@
 
 By [Nader Alzghoul (NJ-Burrito)](https://nj-burrito.github.io/) · [Website](https://nj-burrito.github.io/story-wrap/) · [بالعربية](https://nj-burrito.github.io/story-wrap/ar/) · [Release](https://github.com/NJ-Burrito/Story-Wrap/releases/latest)
 
+<a href="https://nj-burrito.github.io/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/signature/nj-signature-dark.gif">
+  <img src="media/signature/nj-signature-light.gif" alt="Nader Alzghoul's signature" width="360">
+</picture></a>
+
 [![Website](https://img.shields.io/badge/website-nj--burrito.github.io%2Fstory--wrap-D98A3D?labelColor=16171B)](https://nj-burrito.github.io/story-wrap/)
 ![Licence: MIT](https://img.shields.io/badge/licence-MIT-7A1F3D)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-4A4C50)
