@@ -4,6 +4,11 @@
 
 <a href="https://nj-burrito.github.io/story-wrap/"><img src="media/hero.gif" alt="Story-Wrap: an idea moves through script, voice, animation, sound, compose and publish and comes out as a short Arabic reel. / فكرة تمر بالنص والصوت والحركة والمؤثرات والمونتاج والنشر وتصير ريلًا عربيًا قصيرًا." width="720"></a>
 
+<p align="center"><a href="https://nj-burrito.github.io/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="media/signature/nj-signature-dark.gif">
+  <img src="media/signature/nj-signature-light.gif" alt="Nader Alzghoul's signature" width="360">
+</picture></a></p>
+
 # 🎬 Story-Wrap: Claude Code toolkit for Arabic story reels
 
 ### ✅ Story idea in. Short animated Arabic reel out. Six stages, each one checked.
@@ -11,11 +16,6 @@
 **Story-Wrap is a free, open-source (MIT) Claude Code toolkit that turns a story idea into a short animated Arabic reel: script, voice, sound, compose and publish.**
 
 By [Nader Alzghoul (NJ-Burrito)](https://nj-burrito.github.io/) · [Website](https://nj-burrito.github.io/story-wrap/) · [بالعربية](https://nj-burrito.github.io/story-wrap/ar/) · [Release](https://github.com/NJ-Burrito/Story-Wrap/releases/latest)
-
-<a href="https://nj-burrito.github.io/"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="media/signature/nj-signature-dark.gif">
-  <img src="media/signature/nj-signature-light.gif" alt="Nader Alzghoul's signature" width="360">
-</picture></a>
 
 [![Website](https://img.shields.io/badge/website-nj--burrito.github.io%2Fstory--wrap-D98A3D?labelColor=16171B)](https://nj-burrito.github.io/story-wrap/)
 ![Licence: MIT](https://img.shields.io/badge/licence-MIT-7A1F3D)
