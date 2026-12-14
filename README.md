@@ -17,12 +17,24 @@
 
 By [Nader Alzghoul (NJ-Burrito)](https://nj-burrito.github.io/) · [Website](https://nj-burrito.github.io/story-wrap/) · [بالعربية](https://nj-burrito.github.io/story-wrap/ar/) · [Release](https://github.com/NJ-Burrito/Story-Wrap/releases/latest)
 
-[![Website](https://img.shields.io/badge/website-nj--burrito.github.io%2Fstory--wrap-D98A3D?labelColor=16171B)](https://nj-burrito.github.io/story-wrap/)
-![Licence: MIT](https://img.shields.io/badge/licence-MIT-7A1F3D)
-![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-4A4C50)
-![Node 18+](https://img.shields.io/badge/node-18%2B-4A4C50)
-![Windows tested](https://img.shields.io/badge/tested%20on-Windows-4A4C50)
-![Arabic first](https://img.shields.io/badge/Arabic-first--class-D98A3D?labelColor=16171B)
+<p align="center">
+  <a href="https://nj-burrito.github.io/story-wrap/"><img src="https://img.shields.io/badge/website-nj--burrito.github.io%2Fstory--wrap-D98A3D?labelColor=16171B" alt="website: nj-burrito.github.io/story-wrap"></a>
+  <a href="https://github.com/NJ-Burrito/Story-Wrap/releases/latest"><img src="https://img.shields.io/github/v/release/NJ-Burrito/Story-Wrap?label=release&color=D98A3D&labelColor=16171B" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-D98A3D?labelColor=16171B" alt="licence: MIT"></a>
+  <img src="https://img.shields.io/badge/Arabic-first--class-D98A3D?labelColor=16171B" alt="Arabic: first-class">
+</p>
+
+<details>
+<summary>🏷️ More badges</summary>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/python-3.11%2B-D98A3D?labelColor=16171B" alt="python: 3.11+">
+  <img src="https://img.shields.io/badge/node-18%2B-D98A3D?labelColor=16171B" alt="node: 18+">
+  <img src="https://img.shields.io/badge/tested%20on-Windows-D98A3D?labelColor=16171B" alt="tested on: Windows">
+  <a href="https://github.com/NJ-Burrito/Story-Wrap/stargazers"><img src="https://img.shields.io/github/stars/NJ-Burrito/Story-Wrap?style=social" alt="Stars"></a>
+</p>
+
+</details>
 
 </div>
 
