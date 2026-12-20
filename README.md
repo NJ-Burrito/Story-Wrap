@@ -166,7 +166,7 @@ Schedule and board settings: `config/schedule.example.json`, `config/board-confi
 | `board/` | Local monitor page and server (`serve.py`, `index.html`); data is git-ignored |
 | `media/` | The README hero and the social banner (`make_media.py` draws them), and `brand/`: the logo, icons and favicon (`make_brand.py`) |
 | `config/` | Example env and JSON files for every value you must supply |
-| `.claude/skills/`, `.claude/agents/` | Claude Code skills (`story-wrap` plus MIT/Apache/CC0/CC-BY third-party skills) and role agents |
+| `.claude/skills/`, `.claude/agents/` | Claude Code skills (`story-wrap`, two from [NJ-Kit](https://github.com/NJ-Burrito/NJ-Kit), plus MIT/Apache/CC0/CC-BY third-party skills) and role agents |
 
 </details>
 

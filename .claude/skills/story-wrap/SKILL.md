@@ -23,6 +23,10 @@ characters, fonts and credentials are the user's own and are supplied through co
 - Single stages: `tools/compose.py`, `tools/shot.py`, `tools/voice.py`, `tools/calm_compose.py`, `tools/heal.py`.
 - Gates: `tools/quality_gate.py`, `tools/loop_gate.py`, `tools/stagegate.py`. A refused gate is fixed at its
   root cause, never bypassed.
+- Directing a shot before it is drawn: the `nj-animation-direction` skill (beats, blocking, acting, an animatic). Its
+  `kb/05-named-effects.md` names effects to ask for, and has palette cycling for snow, rain, water and fire in pixel-art
+  worlds. `pipelines/RUNBOOK.md` and the gates decide when the two disagree.
+- Several status commands at once: the `nj-one-terminal` skill runs them in one call, guard hooks first. Gates run alone.
 - Posting is dry-run by default: `tools/ig.py`, `tools/fb.py`, `tools/yt.py`, `tools/stories.py` take `--go` to act.
   Post only to accounts the user owns, with their own tokens.
 - Board: `python board/serve.py` serves a local monitor on 127.0.0.1.

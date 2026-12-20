@@ -17,6 +17,7 @@ commit and licence. Redistribution is allowed by these licences; attribution is 
 | storytelling-hooks | yaxeen/storytelling-skills | MIT |
 | visual-film | smixs/visual-skills (video), attribution: smixs / Serge Shima | CC-BY-4.0 |
 | bg-duck | this repository | MIT |
+| nj-animation-direction, nj-one-terminal | NJ-Burrito/NJ-Kit (same author) | MIT |
 
 Not redistributed (install from upstream): `svg-character-animation` and `character-rigging` from
 `calesthio/OpenMontage`; their SKILL.md says MIT but the upstream repository LICENSE is AGPL-3.0.
