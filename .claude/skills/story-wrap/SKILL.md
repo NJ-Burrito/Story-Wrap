@@ -1,6 +1,6 @@
 ---
 name: story-wrap
-description: "Run the Story-Wrap tool: make a short animated story reel episode end to end (plan, voice, captions, shots, compose, mix, quality gates, critic and heal loop), then optionally post it through the official Instagram, Facebook Page and YouTube APIs with the user's own apps, and run the audience loop. Triggers: make a Story-Wrap episode, build the next episode, post the episode, daily.py, compose.py, shot.py, ig.py, fb.py, yt.py, heal.py, quality gate."
+description: "Runs Story-Wrap: makes an animated story reel episode end to end with quality gates, optionally posts it (Instagram, Facebook, YouTube) and runs the audience loop. Use to build or post an episode or run its tools."
 ---
 
 # story-wrap

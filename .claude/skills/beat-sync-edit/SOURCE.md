@@ -10,3 +10,5 @@
 ## Story-Wrap conditions
 - Python: run its scripts with "<repo>/tools/vendor/earshot/.venv/Scripts/python.exe" (librosa, scenedetect, opencv, numpy installed 2026-11-06, pip-audit clean).
 - beat_map.py HTML report loads chart.js from cdn.jsdelivr.net (viewer only).
+
+Local change 2026-12-22: shorter frontmatter description.

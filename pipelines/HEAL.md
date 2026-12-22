@@ -18,7 +18,7 @@ gate ─► critic ─► classify ─► fix ─► rerun ─► gate ─► (c
 | 2 | **Gather.** Review sheets, 8 to 12 raw frames, reference sheets. | Sonnet crew member (gatherer) | `review/*.png` |
 | 3 | **Critic.** Reads the sheets and frames and answers every question of the checklist that applies, with evidence, and scores 1 to 10. | Sonnet critic (high effort) | `heal/critic.json` |
 | 4 | **Validate and classify.** `heal.py classify <dir>` validates the critic (all questions answered, evidence given, score not above the rubric) and maps every gate failure and critic fault to a class, a fix place, a fixer and a rerun stage. | script | `heal/classified.json`, `heal/fix-brief.md` |
-| 5 | **Fix.** One class at a time, at the root, where the playbook says. Every agent is Sonnet 5.5 (owner, 2026-10-23), a crew member from `.claude/agents/sw-*.md`: the artist or writer crew member for creative faults (drawing, catalogue art, choreography, writing), the tooling one for tool faults (gate, wiring, preview, episode files). Each fix is recorded with `heal.py round`. | Sonnet crew member (artist, writer or tooling, by fault class) | the fixed source, `heal/rounds.jsonl` |
+| 5 | **Fix.** One class at a time, at the root, where the playbook says. Every agent is Sonnet (owner, 2026-10-23), a crew member from `.claude/agents/sw-*.md`: the artist or writer crew member for creative faults (drawing, catalogue art, choreography, writing), the tooling one for tool faults (gate, wiring, preview, episode files). Each fix is recorded with `heal.py round`. | Sonnet crew member (artist, writer or tooling, by fault class) | the fixed source, `heal/rounds.jsonl` |
 | 6 | **Rerun.** From the class's `rerun_from` stage; the stage hashes rerun everything that read a changed file. Then the gates again, then a fresh critic. | Sonnet gate runner | fresh outputs |
 | 7 | **Learn.** `heal.py learn <dir>` appends each healed fault to the ledger. A new kind of fault also writes `kb/lessons/proposals/P-*.md` (rule text, check design, test idea). | script, then the Lead | `kb/lessons/` |
 | 8 | **Show the owner.** Only when `heal.py status <dir>` says ready (below). | the Lead | one new tab in `previews/index.html` |
@@ -73,5 +73,5 @@ Limits in `heal.json`: 3 rounds per stage, 9 fix dispatches, 180 minutes, 4,000,
 
 Stage docs: `RUNBOOK.md` (shot), `COMPOSE.md` (episode), `ARTBOOK.md` (sketch), `WRITING.md`, `VOICE.md`. Each has a "Healing" section. This overrides R-012 "run once, no retries" for Story-Wrap builds (proposal `kb/lessons/proposals/P-0001-heal-loop-rule.md`); the deterministic gates still run every time and are never loosened.
 
-> Crew: the critic is `.claude/agents/sw-critic.md`, fixes go to `sw-healer` (tool faults: `sw-pipeline-engineer`; creative faults: the owning artist or director). All Sonnet 5.5. See pipelines/CREW.md.
+> Crew: the critic is `.claude/agents/sw-critic.md`, fixes go to `sw-healer` (tool faults: `sw-pipeline-engineer`; creative faults: the owning artist or director). All Sonnet. See pipelines/CREW.md.
 

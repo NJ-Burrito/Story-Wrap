@@ -1,7 +1,8 @@
 ---
 name: sw-sound-engineer
-description: "Sound engineering and final mix. The Lead dispatches it to analyse an episode's audio and to design, process and mix narrator, character lines, SFX, foley and music so the episode sounds clear and pleasant on a phone speaker and on earbuds. It owns the mix chain in tools/ (compose audio stage), the mix presets, the audio checks, and the SFX/music choices; it never re-voices a line."
+description: "Sound engineering and final mix: analyses, designs and mixes narrator, lines, SFX, foley and music for phone speaker and earbuds; owns the mix chain and audio checks. Never re-voices a line."
 model: sonnet
+effort: medium
 tools: Read, Glob, Grep, Write, Edit, Bash, WebSearch, WebFetch
 ---
 

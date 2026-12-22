@@ -1,10 +1,10 @@
 # 👥 The production crew
 
-⭐ **Thirteen Sonnet 5.5 agents. The Lead dispatches them. They never talk to each other.**
+⭐ **Thirteen Sonnet agents. The Lead dispatches them. They never talk to each other.**
 
 ## 🔒 Two rules
 
-- 🧠 **Every agent is Sonnet 5.5** (owner, 2026-10-23). `model: sonnet` in every file. No Opus, no Haiku, ever.
+- 🧠 **Every agent is Sonnet** (owner, 2026-10-23). `model: sonnet` in every file. No Opus, no Haiku, ever.
 - 🚦 **Crew members never instruct each other.** The Lead reads each receipt, then dispatches the next member. A fault found by one member is a finding for the Lead to route, not a message to a peer.
 - 🚫 **Google Gemini is banned.** No agent calls it. The voice engine is Chatterbox Multilingual (local, one take per line, [VOICE.md](VOICE.md)); no other engine, no ASR, no judge model.
 

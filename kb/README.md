@@ -61,4 +61,4 @@ research -> writing -> sketching -> animating -> composing episodes. Inside anim
 - Arcane technique (missing in R03/R04): 3D models with hand-painted textures, hand-drawn 2D effects at 12 fps, characters and environments at 24 fps [S https://redsharknews.com/why-netflixs-arcane-looks-so-good-how-fortiche-ramped-up-the-animation-pipeline].
 - Instagram: the 3-minute cap, ranking signals and the 30-60 s tip are secondary only; no primary Instagram page was reached. Safe-zone numbers are unverified.
 
-Production crew (who does which stage, all Sonnet 5.5): [../pipelines/CREW.md](../pipelines/CREW.md)
+Production crew (who does which stage, all Sonnet): [../pipelines/CREW.md](../pipelines/CREW.md)

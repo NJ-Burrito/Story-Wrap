@@ -32,9 +32,9 @@ Inside animating, one shot runs:
 
 | Job | Model |
 |---|---|
-| Fetch, download, measure, bulk edits, run commands and report the exit code | Sonnet 5.5 (crew) |
-| Research, analysis, gates, coordination, culture review, this runbook | Sonnet 5.5 |
-| Creative writing (worlds, characters, script) and drawing (catalogue art, parts, key poses) | Sonnet 5.5 (crew) |
+| Fetch, download, measure, bulk edits, run commands and report the exit code | Sonnet (crew) |
+| Research, analysis, gates, coordination, culture review, this runbook | Sonnet |
+| Creative writing (worlds, characters, script) and drawing (catalogue art, parts, key poses) | Sonnet (crew) |
 
 The Lead orchestrates and merges. Workers never instruct each other. The pipeline never calls a paid service (R-009).
 
