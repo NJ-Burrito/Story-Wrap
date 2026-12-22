@@ -1,6 +1,6 @@
 ---
 name: real-sound
-description: Build premium, realistic soundtracks for code-made videos and animations from real licensed recordings - launch films, product and feature videos, UI walkthroughs, logo stings, explainers, trailers and animated shorts made with Remotion, HyperFrames, three.js, GSAP or any renderer. Use this whenever a video or animation needs sound design, SFX, foley, ambience, music, a soundtrack, a score, UI click / whoosh / riser / impact / logo-sting sounds, or a music edit to picture; whenever a synthesized or "random" sounding soundtrack must be replaced with real recordings; or when the user asks to source, license, credit, mix, master, critique or mux audio for a film. It covers cue lists from the picture, sourcing from Freesound / Mixkit / composer libraries with licence checks, a music edit at bar lines, a JSON sound design rendered by a deterministic mixer, measured QA (clicks, masking, harshness, sync, loudness) plus earshot listening, a multi-agent critique, mastering, credits and the mux.
+description: "Builds soundtracks for code-made videos from real licensed recordings: SFX, music edit, mix, master, QA, credits, mux. Use for any animation needing sound design or replacing synthetic audio (judging by ear: earshot)."
 ---
 
 # real-sound
@@ -92,11 +92,8 @@ changes in the bar table, and re-run with `--phase N`. Then edit by judgement: h
 the drop's downbeat on the hero frame, the final chord on the logo, `tail_fade` into the end.
 
 ### 5. Design fragments, per category (`templates/prompts/designer.md`)
-`audio/design/<category>.json` with samples (trims), slices (cut a take of many hits into single hits), pools, rules
-on cue events, free placements, ambience beds, the music block. Reference with every key and real examples:
-`references/design-format.md`; a complete launch-video example: `templates/design_fragment.json` (its file names are
-placeholders such as `mk-0000_mouse-click.wav`: it renders once each one is replaced by a real recording from your
-manifests; mix.py stops and lists the missing files until then).
+Before you write a design fragment, read "Design fragments" in [references/process.md](references/process.md): what `audio/design/<category>.json` holds, the key reference and the example.
+
 Verify alone:
 ```
 {{PY}} -I <skill>/scripts/mix.py --only ui --dump out/audio-review/ui/dump        # every trim as WAV + numbers
@@ -139,56 +136,10 @@ node <skill>/scripts/mux.mjs --video out/film.mp4 --audio out/audio/soundtrack.w
 `mux.mjs` stream-copies the picture and cuts the AAC audio to the picture's duration.
 
 ## Launch videos: the sound map
+Before you write cues or design fragments for a launch video, read the sound map (picture, sound, sync point) and target levels at the end of [references/sound-design.md](references/sound-design.md).
 
-| picture | sound | sits on |
-|---|---|---|
-| cursor moves, hovers, scrolls, progress, streaming text | nothing (the music carries it) | |
-| click / tap | ONE real click voice for the film, press + release ~85 ms later, same level every time | the press frame |
-| typing | one real keyboard, sliced; <= ~12 keys/s, one per word above ~25 chars/s; music dips 6-10 dB | each sounded character |
-| a card / chip / badge appears | a soft real pop or tick, climbing across a run | 50 % of its travel |
-| toggle, lock-in, a counter's final value | a real latch / click / crisp tick | the contact / lock frame |
-| camera-scale move, whip, zoom (~2 per film) | a real swish, apex on the velocity peak | velocity peak |
-| hard cuts | nothing | |
-| tension into the reveal | the music's build, or a real riser ending 30-250 ms before the hit | the hit |
-| hero reveal | the music's DROP (edit the track so its downbeat lands here) + optionally one real impact | the frame |
-| logo / lockup | music stops on a bar line or filters down, 0.2-0.7 s near-silence, ONE soft note in key, tail to silence | the frame the wordmark reads |
-
-Levels: -14 LUFS, true peak <= -1 dBTP after AAC, LRA 5-9 LU, the loudest moment on the drop (30-60 % in), the logo
-8-20 dB under it, about 5 designed effects per 10 s, effects dry and centred. Measured norms and the cheap tells:
-`references/sound-design.md`.
-
-## Tools
-
-| need | tool |
-|---|---|
-| measure recordings (format, floor, bandwidth, onsets, spikes, tempo / key) + spectrogram PNGs | `scripts/analyze.py` |
-| hear recordings: real vs synthesized, what it sounds like, best match, best take inside a long file | `{{PY}} -m earshot realness / describe / match / rank / find / compare / ab` |
-| levels / brightness / onsets of one file or a stretch of it (`--start --end`) | `{{PY}} -m earshot measure` (Python: `from earshot import api; api.measure(...)`, likewise `api.find`, `api.realness` ...) |
-| licence + file audit | `scripts/audit.py` (policy in `scripts/licences.py`) |
-| music grid, downbeats, bar-line edit draft | `scripts/arrange.py` |
-| render the design (+ solo `--only`, `--dump` trims, `--trace` for QA) | `scripts/mix.py` |
-| master and loudness measurement | `scripts/master.py` (`--measure`) |
-| objective QA tied to placements | `scripts/qa.py` (`--layers`, `--listen`, `--realness`) |
-| critic variants, the fixer's apply | `scripts/variant.py` |
-| credits for CREDITS.md and the video description | `scripts/credits.py` |
-| put the soundtrack on the picture | `scripts/mux.mjs` |
-| listen to a whole mix / film; annotated picture; launch-film scorecard | `{{PY}} -m earshot timeline / sheet / critique` |
-
-## Files
-
-```
-audio/SOUND_BRIEF.md                 the contract              (templates/SOUND_BRIEF.md)
-audio/assets/<category>/             downloaded recordings     (<source>-<id>_<slug>.<ext>; never commit or publish them)
-audio/assets/manifests/<cat>.json    one entry per recording   (templates/manifest_entry.json)
-audio/assets/manifests/audit.json    licence audit             (templates/audit_entry.json)
-audio/sounddesign.json               top level: includes, buses, master   (templates/sounddesign.json)
-audio/design/<category>.json         one fragment per designer             (templates/design_fragment.json)
-out/cues.json                        the picture's cue events              (templates/cues.json)
-out/audio/soundtrack.wav, stems/     the master and its stems
-out/qa/                              mix_report.json, adds.json, cues_sounded.json, master.json, qa.json
-out/audio-review/                    per-category and per-critic work, variants, dumps (the audit trail)
-CREDITS.md, out/CREDITS_description.txt
-```
+## Tools and files
+When you need the script for a job, or the project's file layout, read "Tools" and "Files" at the end of [references/process.md](references/process.md). Downloaded recordings (`audio/assets/<category>/`) are never committed or published.
 
 ## References
 - `references/process.md`: roles, steps, what each critic measures, thresholds and their sources, variants, rounds.

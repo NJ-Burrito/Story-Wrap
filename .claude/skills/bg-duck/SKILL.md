@@ -1,6 +1,6 @@
 ---
 name: bg-duck
-description: Put background music under a voice track (narration, reel, any clip) with the Story-Wrap calm_mix chain - music looped/trimmed to the voice, faded, set under the voice, ducked by a voice-keyed envelope with lookahead, mastered to -14 LUFS, limited only when needed. Use for "music under the voice", "duck the music", "mix narration with a bed", "background music too loud".
+description: "Puts ducked background music under a voice track with the Story-Wrap calm_mix chain, mastered to -14 LUFS. Use for music under the voice, duck the music, mix narration with a bed, music too loud."
 ---
 
 # bg-duck: music bed under a voice

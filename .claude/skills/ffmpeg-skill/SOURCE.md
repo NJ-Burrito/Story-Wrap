@@ -8,3 +8,5 @@
 - Installed into Story-Wrap project scope only. Third-party; do not edit, re-fetch to update.
 
 - the owner, 2026-11-06: no restriction on its speech-to-text options.
+
+Local change 2026-12-22: shorter frontmatter description.

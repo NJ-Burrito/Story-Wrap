@@ -1,6 +1,6 @@
 ---
 name: bang-film
-description: "Merancang konsep dan MENULIS PROMPT untuk video AI live-action — microdrama vertikal berseri, short movie, atau scene/trailer tunggal. Skill ini TIDAK menggenerate media apa pun: keluarannya berkas teks berisi konsep cerita, cast bible, shot list, prompt sheet karakter (3 panel: close-up kiri, badan depan dan belakang kanan, nama tercetak di gambar), prompt plate set dan properti, dan prompt video berformat sebelas blok (VIDEO STYLE & FORMAT, LANGUAGE, OPTICS, CAMERA, LIGHTING, CRITICAL, CHARACTERS, LOCATION, AUDIO, MOVEMENT NOTE, SHOT BREAKDOWN) yang tinggal di-copy user ke AI gambar dan AI video mana pun. Tiap prompt video 4–30 detik (satu kali generate); episode yang lebih panjang dipecah mengikuti alur. Rasio, durasi, jumlah episode selalu ditanyakan, tidak pernah dipatok; jumlah shot tidak pernah ditanya. Gunakan saat user minta 'bang-film', bikin microdrama, drama pendek vertikal, short movie, film pendek AI, scene atau trailer, prompt video AI, shot list, sheet karakter, atau melanjutkan episode seri yang sudah ada. Bukan untuk animasi kartun 2D (bang-animation-stickman, bang-animation-horror, bang-animation-milojanes), bukan video 3D three.js (bang-3d-shorts), bukan motion graphic atau kinetic typography (bang-motion)."
+description: "Merancang konsep dan menulis prompt video AI live-action (microdrama vertikal, short movie, trailer); tidak menggenerate media. Pakai untuk 'bang-film', shot list, sheet karakter, episode lanjutan. Bukan animasi 2D/3D atau motion."
 license: MIT
 metadata:
   author: Bang Tutorial

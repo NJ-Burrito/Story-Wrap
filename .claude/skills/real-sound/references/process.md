@@ -12,6 +12,8 @@ backed by a command, and the work is split so that parallel agents never edit th
 5. Variants: how critics test a fix without touching the design
 6. Rounds, stopping, reporting
 
+Also, at the end: "Design fragments" (step 5), "Tools" and "Files".
+
 ## 1. Roles and files
 
 | role | prompt | owns (writes) | reads |
@@ -133,3 +135,43 @@ renormalises the sample after EQ (design-format.md §3, processing order); the f
   has no P0.
 - Every number in a report comes from a command that was run; the report lists the commands.
 - Keep `out/audio-review/` (critic folders, variants, dumps): it is the audit trail of why each number is what it is.
+
+### 5. Design fragments, per category (`templates/prompts/designer.md`)
+`audio/design/<category>.json` with samples (trims), slices (cut a take of many hits into single hits), pools, rules
+on cue events, free placements, ambience beds, the music block. Reference with every key and real examples:
+`references/design-format.md`; a complete launch-video example: `templates/design_fragment.json` (its file names are
+placeholders such as `mk-0000_mouse-click.wav`: it renders once each one is replaced by a real recording from your
+manifests; mix.py stops and lists the missing files until then).
+
+## Tools
+
+| need | tool |
+|---|---|
+| measure recordings (format, floor, bandwidth, onsets, spikes, tempo / key) + spectrogram PNGs | `scripts/analyze.py` |
+| hear recordings: real vs synthesized, what it sounds like, best match, best take inside a long file | `{{PY}} -m earshot realness / describe / match / rank / find / compare / ab` |
+| levels / brightness / onsets of one file or a stretch of it (`--start --end`) | `{{PY}} -m earshot measure` (Python: `from earshot import api; api.measure(...)`, likewise `api.find`, `api.realness` ...) |
+| licence + file audit | `scripts/audit.py` (policy in `scripts/licences.py`) |
+| music grid, downbeats, bar-line edit draft | `scripts/arrange.py` |
+| render the design (+ solo `--only`, `--dump` trims, `--trace` for QA) | `scripts/mix.py` |
+| master and loudness measurement | `scripts/master.py` (`--measure`) |
+| objective QA tied to placements | `scripts/qa.py` (`--layers`, `--listen`, `--realness`) |
+| critic variants, the fixer's apply | `scripts/variant.py` |
+| credits for CREDITS.md and the video description | `scripts/credits.py` |
+| put the soundtrack on the picture | `scripts/mux.mjs` |
+| listen to a whole mix / film; annotated picture; launch-film scorecard | `{{PY}} -m earshot timeline / sheet / critique` |
+
+## Files
+
+```
+audio/SOUND_BRIEF.md                 the contract              (templates/SOUND_BRIEF.md)
+audio/assets/<category>/             downloaded recordings     (<source>-<id>_<slug>.<ext>; never commit or publish them)
+audio/assets/manifests/<cat>.json    one entry per recording   (templates/manifest_entry.json)
+audio/assets/manifests/audit.json    licence audit             (templates/audit_entry.json)
+audio/sounddesign.json               top level: includes, buses, master   (templates/sounddesign.json)
+audio/design/<category>.json         one fragment per designer             (templates/design_fragment.json)
+out/cues.json                        the picture's cue events              (templates/cues.json)
+out/audio/soundtrack.wav, stems/     the master and its stems
+out/qa/                              mix_report.json, adds.json, cues_sounded.json, master.json, qa.json
+out/audio-review/                    per-category and per-critic work, variants, dumps (the audit trail)
+CREDITS.md, out/CREDITS_description.txt
+```

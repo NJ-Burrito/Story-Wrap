@@ -1,6 +1,6 @@
 ---
 name: storytelling-hooks
-description: Use when writing any short-form video script, hook, opening line, or scroll-stopping content (TikTok, Reels, Shorts) for any niche or business — when the first 2 seconds must grab attention. Also the shared psychology core (six storytelling levers) that the other storytelling-suite skills reference.
+description: "Use when writing a short-form video script, hook or opening line (TikTok, Reels, Shorts) where the first 2 seconds must grab attention; also the six storytelling levers other storytelling skills reference."
 ---
 
 # Storytelling Hooks: The Six Psychology Levers

@@ -75,7 +75,7 @@ RERUN_IDS = ("ANI-VIDEO", "ANI-MIX-LENGTH", "ANI-REPORT")     # animatic finding
 FIT_REPAIR_ROUNDS = 2                 # writer repair rounds for lines over their slot (R-502) before the voice is made; what is left is cured after voicing by tools/line_refit.py
 HEAL_ROUNDS = 2                       # research/stickman-replication.md 3: at most two heal loops
 CRITIC_MIN = 9                        # heal.json critic.min_score (ig.py MIN_CRITIC)
-MODELS = ("sonnet",)                  # Sonnet 5.5 only (CLAUDE.md "Method and team")
+MODELS = ("sonnet",)                  # Sonnet only (CLAUDE.md "Method and team")
 EFFORTS = ("low", "medium", "high")
 NO_TOOLS = "NONE"                     # tools=NO_TOOLS: the job gets no tool at all (the prompt carries everything); used where viewers' text is in the prompt (security 2026-10-27, #1)
 ALWAYS_DENIED = ("Bash", "PowerShell", "WebFetch", "WebSearch", "Read(~/.config/**)", "Read(~/.claude/**)")   # no headless job runs a shell, reaches the web or reads credentials

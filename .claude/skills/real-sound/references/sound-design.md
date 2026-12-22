@@ -1,5 +1,18 @@
 # Sound design rules: launch videos and code-made films
 
+## Contents
+- 1. The bar
+- 2. Launch-video grammar (picture event -> sound)
+- 3. Music
+- 4. Levels, arc and mix
+- 5. Sync
+- 6. Variation without randomness
+- 7. Tuning
+- 8. Film foley
+- 9. Choosing a recording
+- 10. The cheap tells
+- Launch videos: the sound map
+
 The rules the designers, critics and fixer work from. Numbers marked *(norm)* are measured norms of top-tier launch
 films (from the Cinetic skill's measurements, `references/sound.md` §13 there); the rest is practice that held up on
 shipped films. The earshot repo's `docs/launch-video-sound.md` profiles 7 professional reference launch films in depth
@@ -121,3 +134,22 @@ logo; sparkle / shimmer sweeps standing in for "magic"; reverb on tiny sounds; r
 coverage (some presses heard, others silent); clicks at cuts; music chopped mid-note at a splice; an audible ambience
 loop; a different room on every sound; the logo louder than the drop; an ending that stops mid-note instead of a tail
 into silence.
+
+## Launch videos: the sound map
+
+| picture | sound | sits on |
+|---|---|---|
+| cursor moves, hovers, scrolls, progress, streaming text | nothing (the music carries it) | |
+| click / tap | ONE real click voice for the film, press + release ~85 ms later, same level every time | the press frame |
+| typing | one real keyboard, sliced; <= ~12 keys/s, one per word above ~25 chars/s; music dips 6-10 dB | each sounded character |
+| a card / chip / badge appears | a soft real pop or tick, climbing across a run | 50 % of its travel |
+| toggle, lock-in, a counter's final value | a real latch / click / crisp tick | the contact / lock frame |
+| camera-scale move, whip, zoom (~2 per film) | a real swish, apex on the velocity peak | velocity peak |
+| hard cuts | nothing | |
+| tension into the reveal | the music's build, or a real riser ending 30-250 ms before the hit | the hit |
+| hero reveal | the music's DROP (edit the track so its downbeat lands here) + optionally one real impact | the frame |
+| logo / lockup | music stops on a bar line or filters down, 0.2-0.7 s near-silence, ONE soft note in key, tail to silence | the frame the wordmark reads |
+
+Levels: -14 LUFS, true peak <= -1 dBTP after AAC, LRA 5-9 LU, the loudest moment on the drop (30-60 % in), the logo
+8-20 dB under it, about 5 designed effects per 10 s, effects dry and centred. Measured norms and the cheap tells:
+`references/sound-design.md`.

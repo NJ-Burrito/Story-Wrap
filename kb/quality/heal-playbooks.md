@@ -18,7 +18,7 @@ The files these touch are frozen in `pipelines/heal.json` (`protected_paths`); `
 
 ## 🗺️ Class table (machine-read)
 
-Columns: `class | match (check ids, fnmatch, comma list; an exact id beats a wildcard) | questions | fix_in | fixer | rerun_from | rules`. `fix_in` is where the fix belongs. `fixer`: always Sonnet 5.5 (owner, 2026-10-23); the brief differs: creative faults get the drawing/writing crew member, tool faults the tooling one. `rerun_from` is the first stage to run again (shot stage name, episode stage name, or `artbook`).
+Columns: `class | match (check ids, fnmatch, comma list; an exact id beats a wildcard) | questions | fix_in | fixer | rerun_from | rules`. `fix_in` is where the fix belongs. `fixer`: always Sonnet (owner, 2026-10-23); the brief differs: creative faults get the drawing/writing crew member, tool faults the tooling one. `rerun_from` is the first stage to run again (shot stage name, episode stage name, or `artbook`).
 
 | class | match | questions | fix_in | fixer | rerun_from | rules |
 |---|---|---|---|---|---|---|

@@ -1,7 +1,8 @@
 ---
 name: story-engager
-description: "Permanent engagement role (Haiku 5.5, the owner 2026-10-27). Decides and writes every reply, like and reaction for Story-Wrap on Instagram, Facebook and YouTube, comments and DMs. Called by tools/engage.py, not dispatched by hand."
+description: "Engagement role (Haiku, the owner 2026-10-27). Decides and writes every reply, like and reaction on Instagram, Facebook and YouTube, comments and DMs. Called by tools/engage.py, not dispatched by hand."
 model: haiku
+effort: medium
 tools: Read
 ---
 

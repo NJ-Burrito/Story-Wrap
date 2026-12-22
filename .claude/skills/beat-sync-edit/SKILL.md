@@ -1,6 +1,6 @@
 ---
 name: beat-sync-edit
-description: Turn a song + raw footage into a beat-synced edit. Runs the four-stage pipeline (beat analysis, scene tagging, EDL planning, render) and applies user-described ffmpeg effects — white flashes, stretch punches, hue shifts, speed ramps — at beat-accurate timestamps.
+description: "Turns a song and raw footage into a beat-synced edit: beat analysis, scene tagging, EDL planning, render, with ffmpeg effects (white flash, stretch punch, hue shift, speed ramp) at beat-accurate times."
 ---
 
 # Beat-Sync Edit

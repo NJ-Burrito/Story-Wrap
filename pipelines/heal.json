@@ -34,7 +34,7 @@
     "creative_model": "sonnet",
     "tool_model": "sonnet",
     "helper_model": "sonnet",
-    "_comment": "Sonnet 5.5 only for every agent (owner, 2026-10-23): no Opus, no Haiku. The crew lives in .claude/agents/sw-*.md. Creative and tool faults differ by brief, not by model."
+    "_comment": "Sonnet only for every agent (owner, 2026-10-23): no Opus, no Haiku. The crew lives in .claude/agents/sw-*.md. Creative and tool faults differ by brief, not by model."
   },
   "on_budget_exhausted": {
     "action": "stop_and_report",
