@@ -54,6 +54,10 @@ By [Nader Alzghoul (NJ-Burrito)](https://nj-burrito.github.io/) · [Website](htt
 
 <a id="start"></a>
 
+## ✨ New in 1.0.1
+
+Ready for Claude Opus and Sonnet 5.6, and still good on 5.5. The skills cost about 17% fewer tokens to load.
+
 ## 🚀 Start · ⏱️ 5 lines
 
 ```bash
