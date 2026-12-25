@@ -221,3 +221,5 @@ One example of what you can make. It is not part of the toolkit.
 | 🧹 [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/) | Free Windows RAM cleaner |
 | 🗂️ [NJ-Sort](https://nj-burrito.github.io/NJ-Sort/) | Keeps Windows desktop icons where you put them, even after File Explorer restarts |
 | 🖼️ [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/) | Light live wallpaper for Windows: your video or picture behind the icons, with a seasonal pet |
+| 🎩 [Open Camera](https://nj-burrito.github.io/Open-Camera/) | Webcam effects for Windows: 253 hats, glasses, rooms and looks, several at once, for calls, streams and recordings |
+| 🔤 [NJ-Font](https://nj-burrito.github.io/NJ-Font/) | Four free font families for Arabic and Latin, built from open fonts |
