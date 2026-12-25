@@ -252,7 +252,7 @@ def test_day_card_writes_arabic_digits_and_the_choice_card_names_two_options():
     assert d["card"]["text"]["day_label"] == "اليوم ٧" and d["card"]["text"]["clock"] == "٩:٠٤ م"
     ch = calm.resolve("choice_card", {**CARDS["choice_card"]})
     html = calm_cards.card_html({**ch["card"], "backdrop_png": None})
-    assert html.count('class="pill"') == 2 and "اكتبوا اختياركم بكلماتكم" in html and "١ أو ٢" not in html and "«على الرف»" in html and "thmanyahserifdisplay" in html and "Cairo" not in html
+    assert html.count('class="pill"') == 2 and "اكتبوا اختياركم بكلماتكم" in html and "١ أو ٢" not in html and "«على الرف»" in html and "njserifdisplay" in html and "Cairo" not in html
 
 
 def test_choice_cards_refuse_digits_and_long_phrases():
@@ -269,8 +269,8 @@ def test_choice_cards_refuse_digits_and_long_phrases():
 
 def test_card_check_flags_a_fallback_font_unsafe_text_and_low_contrast():
     c = calm.resolve("recap_card", {**CARDS["recap_card"]})["card"]
-    good = {"fonts_ok": True, "boxes": [{"text": "اخترتم:", "x0": 100, "y0": 400, "x1": 900, "y1": 600, "font_px": 78, "family": '"thmanyahsans"', "color": "rgb(243, 237, 228)"},
-                                         {"text": "الرف", "x0": 100, "y0": 640, "x1": 900, "y1": 900, "font_px": 176, "family": '"thmanyahserifdisplay"', "color": "rgb(255, 77, 77)"}]}
+    good = {"fonts_ok": True, "boxes": [{"text": "اخترتم:", "x0": 100, "y0": 400, "x1": 900, "y1": 600, "font_px": 78, "family": '"njsans"', "color": "rgb(243, 237, 228)"},
+                                         {"text": "الرف", "x0": 100, "y0": 640, "x1": 900, "y1": 900, "font_px": 176, "family": '"njserifdisplay"', "color": "rgb(255, 77, 77)"}]}
     assert calm_cards.check_card(c, good) == []
     assert any(f.startswith("CARD-FONT") for f in calm_cards.check_card(c, {**good, "fonts_ok": False}))
     arial = {**good, "boxes": [{**good["boxes"][0], "family": "Arial"}, good["boxes"][1]]}

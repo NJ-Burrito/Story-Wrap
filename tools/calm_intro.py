@@ -8,7 +8,7 @@ The first time a character is really on screen (not a prop close-up, not a bare 
   1. a dramatic transition INTO the beat (the plan's cut type "freeze": a dissolve into a white flash and a zoom punch, with the `impact` sound);
   2. the frame FREEZES on that character (the last frame of the scene that introduced them);
   3. a GREY GLOW and outline isolate the character, the rest of the frame dims and loses its colour;
-  4. a short GRAFFITI text (Thmanyah, no tashkeel) is drawn, by hand, behind the character: their name and one line from their bible
+  4. a short GRAFFITI text (NJ-Font, no tashkeel) is drawn, by hand, behind the character: their name and one line from their bible
      (what they are extreme about), with a marker underline and a few tick marks; it stays long enough to read (cap_sentence reading-time rule);
   5. the colour comes back and the plan's next join carries the picture back into the story.
 The narrator may read the introduction (a new narrator line = a new take). The caption plate under it is the ordinary one.
@@ -25,7 +25,7 @@ Checks (all deterministic, on the measured numbers and on the recorded video):
   INTRO-ISOLATE   the silhouette is a plausible share of the frame; in the recorded video the character is brighter and more colourful than the rest, and a grey rim shows
   INTRO-FROZEN    the character's pixels do not move between two held frames
   INTRO-READ      the text is fully drawn at least READ_BASE_S + READ_PER_WORD_S x words before the beat ends
-  INTRO-TEXT      Thmanyah only, no tashkeel, inside the safe area, at least VISIBLE_MIN of the text not hidden behind the character
+  INTRO-TEXT      NJ-Font only, no tashkeel, inside the safe area, at least VISIBLE_MIN of the text not hidden behind the character
   INTRO-LEN       the beat lasts 3..9 s on the 24 fps grid
 
   uv run tools/calm_intro.py list <plan.json>        the first appearances of the plan and which already have an intro
@@ -493,10 +493,10 @@ def source_frame(sh: dict) -> dict:
     return {"video": str(vid), "frames": n, "last_visible": last, "frame": idx, "mask": str(mdir / f"{idx:04d}.png")}
 
 
-# ------------------------------------------------------------------ text layers (Chrome: Thmanyah, shaped Arabic)
+# ------------------------------------------------------------------ text layers (Chrome: NJ-Font, shaped Arabic)
 def font_css() -> str:
     out = []
-    for fam, wt, f in (("thmanyahsans", 900, "Black"), ("thmanyahserifdisplay", 900, "Black")):
+    for fam, wt, f in (("njsans", 900, "Black")):
         out.append(f'@font-face{{font-family:"{fam}";src:url("{(FONTS / f"{fam}-{f}.woff2").as_uri()}") format("woff2");font-weight:{wt}}}')
     return "".join(out)
 
@@ -505,17 +505,17 @@ def text_page(name: str, tag: str, accent: str) -> str:
     esc = lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     css = (f"{font_css()}html,body{{margin:0;background:transparent;width:{W}px;height:{H}px;overflow:hidden}}"
            f".g{{position:absolute;white-space:nowrap;direction:rtl;font-weight:900;line-height:1.2;padding:26px 40px;paint-order:stroke fill}}"
-           f"#name{{left:60px;top:120px;font-family:'thmanyahserifdisplay';font-size:200px;color:#fff3d2;-webkit-text-stroke:13px #14110d;text-shadow:11px 10px 0 {accent};transform:rotate(-4deg)}}"
-           f"#tag{{left:60px;top:900px;font-family:'thmanyahsans';font-size:68px;color:{accent};-webkit-text-stroke:9px #14110d;text-shadow:5px 5px 0 #14110d;transform:rotate(-2deg);white-space:normal;max-width:430px;text-align:center;line-height:1.2;padding:24px 40px}}")
+           f"#name{{left:60px;top:120px;font-family:'njserifdisplay';font-size:200px;color:#fff3d2;-webkit-text-stroke:13px #14110d;text-shadow:11px 10px 0 {accent};transform:rotate(-4deg)}}"
+           f"#tag{{left:60px;top:900px;font-family:'njsans';font-size:68px;color:{accent};-webkit-text-stroke:9px #14110d;text-shadow:5px 5px 0 #14110d;transform:rotate(-2deg);white-space:normal;max-width:430px;text-align:center;line-height:1.2;padding:24px 40px}}")
     return f'<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><style>{css}</style><body><div class="g" id="name">{esc(name)}</div><div class="g" id="tag">{esc(tag)}</div></body></html>'
 
 
 def render_text_layers(sd: Path, name: str, tag: str, accent: str) -> dict:
-    """Screenshot the name and the line as transparent PNGs; returns {fonts_ok, layers: {name|tag: {png, w, h}}, boxes}. A missing Thmanyah face refuses."""
+    """Screenshot the name and the line as transparent PNGs; returns {fonts_ok, layers: {name|tag: {png, w, h}}, boxes}. A missing NJ face refuses."""
     from playwright.sync_api import sync_playwright
-    need = [f for f in ("thmanyahsans-Black.woff2", "thmanyahserifdisplay-Black.woff2") if not (FONTS / f).is_file()]
+    need = [f for f in ("njsans-Black.woff2", "njserifdisplay-Bold.woff2") if not (FONTS / f).is_file()]
     if need:
-        raise StageFail("CARD-FONT", f"Thmanyah font file(s) missing in assets/fonts/: {', '.join(need)} (git-ignored; Cairo or any fallback is banned)")
+        raise StageFail("CARD-FONT", f"NJ-Font file(s) missing in assets/fonts/: {', '.join(need)} (bundled; Cairo or any fallback is banned)")
     work = sd / "build"
     out = sd / "out" / "layers"
     out.mkdir(parents=True, exist_ok=True)
@@ -528,7 +528,7 @@ def render_text_layers(sd: Path, name: str, tag: str, accent: str) -> dict:
         try:
             pg = b.new_page(viewport={"width": W, "height": H})
             pg.goto(page.as_uri())
-            specs = ("900 40px thmanyahsans", "900 40px thmanyahserifdisplay")
+            specs = ("900 40px njsans", "700 40px njserifdisplay")
             pg.evaluate("Promise.all(%s.map(s => document.fonts.load(s, 'هدى'))).then(() => 1)" % json.dumps(list(specs)))
             res["fonts_ok"] = all(pg.evaluate(f"document.fonts.check('{s}')") for s in specs)
             for k in ("name", "tag"):
@@ -828,10 +828,10 @@ def measure_problems(meas: dict, fonts_ok: bool | None = None) -> list[str]:
     f: list[str] = []
     ok_font = meas.get("fonts_ok") if fonts_ok is None else fonts_ok
     if not ok_font:
-        f.append("INTRO-TEXT a Thmanyah face did not load: refusing to render with a fallback")
+        f.append("INTRO-TEXT an NJ face did not load: refusing to render with a fallback")
     for b in meas.get("text_boxes", []):
-        if "thmanyah" not in str(b.get("family", "")).lower():
-            f.append(f"INTRO-TEXT '{str(b.get('text', ''))[:20]}' is set in {b.get('family')}, not Thmanyah")
+        if not str(b.get("family", "")).strip('"\'').lower().startswith("nj"):
+            f.append(f"INTRO-TEXT '{str(b.get('text', ''))[:20]}' is set in {b.get('family')}, not NJ-Font")
     for k, v in (meas.get("texts") or {}).items():
         if has_tashkeel(v):
             f.append(f"INTRO-TEXT {k} carries tashkeel")

@@ -12,7 +12,7 @@ def thumb(s, mod=None):
     W, H = 270, 480
     ink = 'fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"'
     grey = 'fill="#ddd" stroke="#000" stroke-width="1.6"'
-    p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="thmanyahsans, sans-serif">',
+    p = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="njsans, sans-serif">',
          '<rect width="100%" height="100%" fill="#fff"/>', f'<rect x="1" y="1" width="{W-2}" height="{H-2}" fill="none" stroke="#000" stroke-width="2"/>',
          f'<rect x="0" y="{250/4:.0f}" width="{960/4:.0f}" height="{(1580-250)/4:.0f}" fill="none" stroke="#999" stroke-dasharray="4 3"/>']
     sid = s["shot"]

@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 from .engine import hash_inputs
 
-FONT_FACES = [("thmanyahsans", "Medium", 500), ("thmanyahsans", "Bold", 700), ("thmanyahseriftext", "Bold", 700)]
+FONT_FACES = [("njsans", "Medium", 500), ("njsans", "Bold", 700), ("njseriftext", "Bold", 700)]
 
 
 def config_for(shot: dict, shot_rel: str) -> dict:

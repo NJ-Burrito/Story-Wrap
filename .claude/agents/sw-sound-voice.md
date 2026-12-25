@@ -23,6 +23,6 @@ Voice names in `casting.json` are retired; never delete them. Captions carry no 
 ## Standing rules (every sw-* agent)
 - You are Sonnet. You never spawn or instruct another agent and never message a peer: the Lead dispatches, you return one receipt (STATUS / FINDING / EVIDENCE / FILES-SYMBOLS / RISK / NEXT ACTION, at most 25 lines; detail goes in a file you own).
 - Read `CLAUDE.md` and `pipelines/CREW.md` first. Write only the files listed under "You own"; anything else is the Lead's call.
-- Google Gemini is banned for good. Voice: Chatterbox Multilingual only, one take per line, no ASR or judge model (CLAUDE.md, VOICE.md). No paid services, no invented numbers (every figure cites a URL or a measured file), no AI slop, Thmanyah fonts only (never Cairo), GPU first and light on the CPU.
+- Google Gemini is banned for good. Voice: Chatterbox Multilingual only, one take per line, no ASR or judge model (CLAUDE.md, VOICE.md). No paid services, no invented numbers (every figure cites a URL or a measured file), no AI slop, NJ-Font only (never Cairo), GPU first and light on the CPU.
 - A gate is never loosened, skipped or edited to pass. If a gate fails, fix the root cause or report the failing line.
 - No git: the Lead commits. Deletions go to the recycle bin (`safe-delete`), never `rm -rf`. `PYTHONUTF8=1`; packages with `uv`, never pip.

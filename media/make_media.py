@@ -2,7 +2,7 @@
 site link cards og-card.jpg / og-card-ar.jpg (1200x630).
 
 Draws everything itself (HTML/SVG rendered by headless Chromium), no network, no voice.
-Fonts: Thmanyah only, read from the folder in NJ_FONTS (default: the user's Windows font folder).
+Fonts: NJ-Font only, the files bundled in assets/fonts/.
 
   uv run --with pillow --with playwright python media/make_media.py --og-dir <portfolio story-wrap/media>
   uv run --with pillow --with playwright python media/make_media.py --og-dir <dir> --sheet <sheet.png>
@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 BRAND = HERE / "brand"
-FONTS = Path(os.environ.get("NJ_FONTS") or Path.home() / "AppData/Local/Microsoft/Windows/Fonts")
+FONTS = Path(__file__).resolve().parent.parent / "assets" / "fonts"
 WORK = Path(os.environ.get("NJ_RENDERS") or Path(tempfile.gettempdir()) / "sw-renders" / "media")
 
 PAPER, INK, BURG, AMBER, CREAM, NIGHT = "#F6F1E8", "#17120F", "#7A1F3D", "#E39A4D", "#F1DDB5", "#130D0A"
@@ -37,10 +37,10 @@ def font_css():
     def ff(fam, file, w):
         return "@font-face{font-family:'%s';src:url('%s');font-weight:%d}" % (fam, (FONTS / file).as_uri(), w)
     return "".join([
-        ff("TSD", "thmanyahserifdisplay-Bold.otf", 700), ff("TSD", "thmanyahserifdisplay-Black.otf", 900),
-        ff("TSD", "thmanyahserifdisplay-Medium.otf", 500),
-        ff("TSN", "thmanyahsans-Medium.otf", 500), ff("TSN", "thmanyahsans-Bold.otf", 700),
-        ff("TSN", "thmanyahsans-Black.otf", 900), ff("TSN", "thmanyahsans-Regular.otf", 400),
+        ff("TSD", "njserifdisplay-Bold.woff2", 700),
+        ff("TSD", "njserifdisplay-Medium.woff2", 500),
+        ff("TSN", "njsans-Medium.woff2", 500), ff("TSN", "njsans-Bold.woff2", 700),
+        ff("TSN", "njsans-Black.woff2", 900), ff("TSN", "njsans-Regular.woff2", 400),
     ])
 
 

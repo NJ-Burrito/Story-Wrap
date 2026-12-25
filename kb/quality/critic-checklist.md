@@ -87,7 +87,7 @@ Columns: `ID | applies | severity if no | question (yes = good) | look at | maps
 |---|---|---|---|---|---|
 | CQ-X1 | shot,episode | S2 | Can every piece of on-screen text be read in full, with nothing over it: no halftone, grain, bloom, shadow or character? | the frame at each text time | F4, R-334 to R-339, TEXT-LAYER, REND-TEXT-TEXTURE, REND-TEXT-CONTRAST |
 | CQ-X2 | shot,episode | S2 | Is text on its own top layer, at least 36 px, contrast 4.5 to 1 or better, and still while it is read? | text frames, `shot-spec.json` | R-336 to R-338, TEXT-SIZE, TEXT-CONTRAST, TEXT-DWELL |
-| CQ-X3 | shot,episode | S3 | Is there an Arabic caption on its own plate for every spoken line, in Thmanyah, shaped and ordered correctly, with no Latin punctuation inside the Arabic? | `captions/`, 4 caption frames | the owner 2026-10-23, EP-CAPTIONS, CAP-FONT, CAP-TIMING |
+| CQ-X3 | shot,episode | S3 | Is there an Arabic caption on its own plate for every spoken line, in NJ-Font, shaped and ordered correctly, with no Latin punctuation inside the Arabic? | `captions/`, 4 caption frames | the owner 2026-10-23, EP-CAPTIONS, CAP-FONT, CAP-TIMING |
 | CQ-X4 | shot,episode | S2 | Do faces and text stay inside the safe band of the 9:16 frame? | frames at the top and bottom edges | R-332, TEXT-SAFE, CAM-SAFE, EP-SAFEZONE |
 
 ### C: transitions and camera (F2, F3)
@@ -122,7 +122,7 @@ Columns: `ID | applies | severity if no | question (yes = good) | look at | maps
 | CQ-A5 | artbook | S3 | Is it black-and-white ink strokes only, with no tone, colour or workaround hack? | every sheet | ARTBOOK-INK |
 | CQ-A6 | artbook | S3 | Was every sheet re-looked after a fix, including the ones nobody touched that share the changed code? | `artbook.py check` plus one crop per sheet | art book note: Han sheets not re-looked, R-401 |
 | CQ-A7 | artbook | S3 | Was the fault fixed in the shared sheet code or module hook at the root, and the other characters re-rendered, not patched in one character only? | the diff list in `heal/rounds.jsonl` | art book note: shared sheet code, R-396 |
-| CQ-A8 | artbook | S3 | Does every caption and label come from the bible module (no invented text), in Thmanyah, and fit its box? | `ARTBOOK-TEXT` output, 3 crops | ARTBOOK-TEXT, CAP-FONT |
+| CQ-A8 | artbook | S3 | Does every caption and label come from the bible module (no invented text), in NJ-Font, and fit its box? | `ARTBOOK-TEXT` output, 3 crops | ARTBOOK-TEXT, CAP-FONT |
 | CQ-A9 | artbook | S3 | Are the proportions on sheet 01 the ones in the bible (heights, knees, head count) and the same on every later sheet? | sheet 01 against the bible | BIO-PROPORTIONS, art book note: shared proportions |
 
 ### E: episode (composing)

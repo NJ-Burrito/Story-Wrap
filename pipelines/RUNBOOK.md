@@ -253,7 +253,7 @@ PARALLAX_TABLE_PLACEHOLDER
 - 🔑 **Credentials:** `~/.config/story-wrap/youtube-token.json` (+ `youtube-client.json`), Google project `story-publisher`, channel YOUR_CHANNEL_ID. `uv run tools/yt.py status --live` is the read-only check. Stories reuse the Instagram and Facebook tokens in `instagram.env`.
 - 🔒 **Private lock:** until the YouTube API audit passes every upload is private; `youtube.json` `privacy_actual` / `locked_private` and a Health alert show it. Do not re-upload to work around it.
 - 🧩 **Playlist needs one more scope** (`https://www.googleapis.com/auth/youtube`); until the owner authorises it the upload works and `playlist_error` says so.
-- 🧪 **Tests:** `tools/tests/test_yt.py`, `test_stories.py` (mocked HTTP, no browser; one real-ffmpeg smoke test). Cards are drawn by Chromium in `stories._render` (Thmanyah, real Arabic shaping) and are not covered by the unit tests.
+- 🧪 **Tests:** `tools/tests/test_yt.py`, `test_stories.py` (mocked HTTP, no browser; one real-ffmpeg smoke test). Cards are drawn by Chromium in `stories._render` (NJ-Font, real Arabic shaping) and are not covered by the unit tests.
 - 🛂 **Posting E01C:** `uv run tools/adopt.py adopt E01C --approved-by the owner --reason "..."` once (refuses unless the gate is PASS on this exact file); the Post task then posts it. Detail: AUDIENCE.md "Posting an approved episode without rebuilding it".
 - 🔒 **YouTube privacy:** private until `work/state/yt_audit_passed` exists. **Retention:** the Harvest task prunes YouTube comment rows older than 30 days; `yt.py forget --go` deletes everything stored.
 

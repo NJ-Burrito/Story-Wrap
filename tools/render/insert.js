@@ -157,12 +157,12 @@ function drawPovPlate(m, F) {
   ctx.beginPath(); ctx.moveTo(p[0].x, p[0].y); p.forEach(v => ctx.lineTo(v.x, v.y)); ctx.closePath(); ctx.fillStyle = "#e4f6fb"; ctx.fill();
   { const h = m(TAGW / 2, .012); ctx.beginPath(); ctx.arc(h.x, h.y, 13, 0, 6.3); ctx.fillStyle = "#3a2c22"; ctx.fill(); ctx.lineWidth = 2.4; ctx.strokeStyle = INKC; ctx.stroke(); }
   ctx.save(); const o = m(TAGW / 2, 0); ctx.translate(o.x, o.y); ctx.rotate(F.ang); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.direction = "rtl"; ctx.fillStyle = "#14100c";
-  const k = o.s; ctx.font = `700 ${(.036 * k).toFixed(1)}px thmanyahseriftext`; ctx.fillText("هدى", 0, .06 * k);
-  ctx.font = `700 ${(.0165 * k).toFixed(1)}px thmanyahsans`; ctx.fillStyle = "#3a0a06"; ctx.fillText("الخميس القادم", 0, .097 * k); ctx.restore();
+  const k = o.s; ctx.font = `700 ${(.036 * k).toFixed(1)}px njseriftext`; ctx.fillText("هدى", 0, .06 * k);
+  ctx.font = `700 ${(.0165 * k).toFixed(1)}px njsans`; ctx.fillStyle = "#3a0a06"; ctx.fillText("الخميس القادم", 0, .097 * k); ctx.restore();
 }
 function povTextMask(f, g) {
   const F = povFrame(f), m = povTagMap(F), o = m(TAGW / 2, 0), k = o.s;
   g.save(); g.translate(o.x, o.y); g.rotate(F.ang); g.textAlign = "center"; g.textBaseline = "middle"; g.direction = "rtl"; g.fillStyle = "#fff"; g.strokeStyle = "#fff"; g.lineJoin = "round";
-  g.lineWidth = 2.5; g.font = `700 ${(.036 * k).toFixed(1)}px thmanyahseriftext`; g.fillText("هدى", 0, .06 * k); g.strokeText("هدى", 0, .06 * k);
-  g.lineWidth = 2; g.font = `700 ${(.0165 * k).toFixed(1)}px thmanyahsans`; g.fillText("الخميس القادم", 0, .097 * k); g.strokeText("الخميس القادم", 0, .097 * k); g.restore();
+  g.lineWidth = 2.5; g.font = `700 ${(.036 * k).toFixed(1)}px njseriftext`; g.fillText("هدى", 0, .06 * k); g.strokeText("هدى", 0, .06 * k);
+  g.lineWidth = 2; g.font = `700 ${(.0165 * k).toFixed(1)}px njsans`; g.fillText("الخميس القادم", 0, .097 * k); g.strokeText("الخميس القادم", 0, .097 * k); g.restore();
 }

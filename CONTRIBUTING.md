@@ -17,7 +17,7 @@ Tests use fakes and the neutral fixtures in `tools/tests/fixtures/`. A test that
 
 ## Rules
 
-- No episodes, fonts, voice clips, characters or account tokens in a commit. The repo holds the toolkit only.
+- No episodes, fonts (except the bundled NJ-Font), voice clips, characters or account tokens in a commit. The repo holds the toolkit only.
 - Python runs with `uv`, never pip. On Windows set `PYTHONUTF8=1`.
 - One topic per branch, pull request into `main`.
 - Deletions go to the recycle bin, never `rm -rf`.

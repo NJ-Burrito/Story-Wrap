@@ -10,7 +10,7 @@ A monitor for the StoryPage Instagram account (`story_account`). It shows what t
 | Served | `python board/serve.py` then http://127.0.0.1:8771/ | buttons work; binds to 127.0.0.1; every POST needs the per-start token in the page |
 | At logon | `tools/register-tasks.ps1 -WithServer` | task `StoryWrap-BoardServer` |
 
-Fonts are Thmanyah from `assets/fonts/` (git-ignored). Comment text is escaped before it reaches the page.
+Fonts are NJ-Font from `assets/fonts/` (bundled, SIL OFL). Comment text is escaped before it reaches the page.
 
 ## Tabs
 

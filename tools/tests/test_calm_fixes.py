@@ -198,7 +198,7 @@ def test_card_trace_stage_hashes_the_backdrop_picture(tmp_path):
 # ------------------------------------------------------------------ (c) gloss measure faces
 def test_the_gloss_is_measured_in_the_faces_it_is_drawn_in():
     faces = cx.measure_faces()
-    assert f"900 {cx.CAP_FONT_PX}px thmanyahsans" in faces and f"700 {cx.GLOSS_FONT_PX}px thmanyahsans" in faces
+    assert f"900 {cx.CAP_FONT_PX}px njsans" in faces and f"700 {cx.GLOSS_FONT_PX}px njsans" in faces
     src = module_source(REPO / "tools" / "calm_compose.py")
     assert "faces.map(f => document.fonts.load(f" in src and "measure_faces()])" in src
 
@@ -218,10 +218,10 @@ def test_card_text_may_not_touch_the_mark():
 
 def test_check_card_runs_the_mark_check_but_not_for_the_cover():
     c = cc.resolve("choice_card", {"question": "ماذا نفعل؟", "choice1": "نغلق الباب", "choice2": "نفتح الباب", "id": "t"})["card"]
-    meas = {"fonts_ok": True, "boxes": [{**box(54, 330, 1026, 548, "q"), "font_px": 78, "family": "thmanyahsans", "color": "rgb(243,237,228)"}]}
+    meas = {"fonts_ok": True, "boxes": [{**box(54, 330, 1026, 548, "q"), "font_px": 78, "family": "njsans", "color": "rgb(243,237,228)"}]}
     assert any(x.startswith("CARD-MARK") for x in cc.check_card(c, meas))
     cover = cc.resolve("cover_card", {"series": "the series", "day": 2, "id": "t"})["card"]
-    assert not any(x.startswith("CARD-MARK") for x in cc.check_card(cover, {"fonts_ok": True, "boxes": [{**box(100, 500, 1026, 700, "n"), "font_px": 300, "family": "thmanyahserifdisplay", "color": "rgb(19,17,14)"}]}))
+    assert not any(x.startswith("CARD-MARK") for x in cc.check_card(cover, {"fonts_ok": True, "boxes": [{**box(100, 500, 1026, 700, "n"), "font_px": 300, "family": "njserifdisplay", "color": "rgb(19,17,14)"}]}))
 
 
 # ------------------------------------------------------------------ the hero lamp with its red thread (x_lamp_thread)

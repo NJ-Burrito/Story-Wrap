@@ -43,7 +43,7 @@ SAFE = (54, 270, 1026, 1250)  # x0, y0, x1, y1: Reels UI top 14 %, bottom 35 %, 
 def measure_faces() -> list[str]:
     """Every face a plate is measured in must be loaded before it is measured: the sentence (900 weight, CAP_FONT_PX) AND the bracketed meaning (700 weight, GLOSS_FONT_PX).
     The inline-gloss test used to load the 900 weight only, so the meaning was measured in a fallback face while the 700 file was still loading (E02, 2026-10-27)."""
-    return [f"900 {CAP_FONT_PX}px thmanyahsans", f"700 {GLOSS_FONT_PX}px thmanyahsans"]
+    return [f"900 {CAP_FONT_PX}px njsans", f"700 {GLOSS_FONT_PX}px njsans"]
 
 
 GLOSS_INLINE_GAP_PX = 36      # space between the last row of a sentence and a meaning that sits beside it

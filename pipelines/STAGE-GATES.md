@@ -50,7 +50,7 @@ A finding is `{id, msg, fix, sev}`. `sev: fail` stops the run, `warn` is written
 
 | Area | Checks |
 |---|---|
-| Captions (`caption_states`, shared with `calm_compose captions`) | `CALM-ONE-PLATE`, `CAP-FULL-SENTENCE`, `CAP-READ-TIME`, `CAP-READING-SPEED` (C12), `CAP-FOREIGN-GLOSS` (C8, C11), `CALM-NO-TASHKEEL`, Arabic joining of the text (`CAP-ARABIC-SHAPING`, text part), `CALM-PLATE-SAFE` (measured Thmanyah widths, one Chrome page), `ANI-CAP-COVER` (every spoken line has a plate), `ANI-CAP-WINDOW` (a plate stays inside the item that speaks it) |
+| Captions (`caption_states`, shared with `calm_compose captions`) | `CALM-ONE-PLATE`, `CAP-FULL-SENTENCE`, `CAP-READ-TIME`, `CAP-READING-SPEED` (C12), `CAP-FOREIGN-GLOSS` (C8, C11), `CALM-NO-TASHKEEL`, Arabic joining of the text (`CAP-ARABIC-SHAPING`, text part), `CALM-PLATE-SAFE` (measured NJ-Font widths, one Chrome page), `ANI-CAP-COVER` (every spoken line has a plate), `ANI-CAP-WINDOW` (a plate stays inside the item that speaks it) |
 | Timing | `CALM-LENGTH`, `CALM-VOICE-COVERAGE`, `NARRATOR-SHARE`, `CALM-WRAPPER`, the declared calm data of `qg_checks.check_calm_declared` (voice share, wrapper position, subjects) |
 | Audio | `CALM-LOUDNESS` (-15 to -13 LUFS, true peak at most -1), `AUDIO-DIALOGUE-CLARITY`, `AUDIO-MONO`, `AUDIO-PEAK`, `CALM-NO-SILENCE` (no gap over 0.6 s), `CALM-TRANSITION-SFX`, `CALM-FOLEY`, `CALM-CHOICE-SFX`, `CALM-INTRO-SFX`, `ANI-MIX-LENGTH` |
 

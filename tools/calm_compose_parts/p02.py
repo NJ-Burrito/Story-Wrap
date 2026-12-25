@@ -348,7 +348,7 @@ def plate_html(groups_states: list[dict], hud_items: list[dict], accent: str = "
         strip = f'<span class="strip">{_esc(h["strip"])}</span>' if h.get("strip") else ""
         parts.append(f'<div class="hud" id="h{k}" dir="rtl" lang="ar">{strip}<b class="day">{_esc(h["day"])}</b><span>{_esc(h["clock"])}</span><span>{_esc(h["place"])}</span></div>')
     css = (f"{C.font_css(1.0)}html,body{{margin:0;background:transparent}}"
-           f".cap{{display:block;width:max-content;position:relative;isolation:isolate;margin:40px 40px;padding:6px {CAP_PAD_X}px;font-family:'thmanyahsans';font-weight:900;font-size:{CAP_FONT_PX}px;line-height:{round(CAP_FONT_PX*1.35)}px;color:#fff;white-space:nowrap;"
+           f".cap{{display:block;width:max-content;position:relative;isolation:isolate;margin:40px 40px;padding:6px {CAP_PAD_X}px;font-family:'njsans';font-weight:900;font-size:{CAP_FONT_PX}px;line-height:{round(CAP_FONT_PX*1.35)}px;color:#fff;white-space:nowrap;"
            f"font-kerning:normal;letter-spacing:0;word-spacing:0;text-rendering:optimizeLegibility}}"
            f".cap .gl{{display:block;text-align:center;font-size:{GLOSS_FONT_PX}px;line-height:{round(GLOSS_FONT_PX*1.35)}px;font-weight:700;color:#fff3c9;margin-top:2px}}.cap .gl span{{margin:0}}"
            f".cap .ln{{display:block;text-align:center;white-space:nowrap}}"
@@ -356,8 +356,8 @@ def plate_html(groups_states: list[dict], hud_items: list[dict], accent: str = "
            f".cap span{{display:inline-block;position:relative;margin:0 .22em}}.cap span.on{{color:{accent}}}"
            f".cap span::before{{content:attr(data-t);position:absolute;inset:0;z-index:-1;color:rgb(10,8,6);-webkit-text-stroke:9px rgb(10,8,6);text-shadow:0 6px 18px rgba(0,0,0,.55)}}"
            f".cap.ref span::before{{display:none}}"
-           f".cap.obj span{{font-family:'thmanyahserifdisplay';color:#f4cf6a}}.cap.obj span.on{{color:#fff3c9}}"   # C3: engraved in the plate's own letters (serif display, brass gold)
-           f".hud{{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;margin:10px;padding:10px 22px;border-radius:14px;background:rgba(10,8,6,.55);font-family:'thmanyahsans';font-size:44px;font-weight:700;color:#f3ede4;line-height:1.25}}"
+           f".cap.obj span{{font-family:'njserifdisplay';color:#f4cf6a}}.cap.obj span.on{{color:#fff3c9}}"   # C3: engraved in the plate's own letters (serif display, brass gold)
+           f".hud{{display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;margin:10px;padding:10px 22px;border-radius:14px;background:rgba(10,8,6,.55);font-family:'njsans';font-size:44px;font-weight:700;color:#f3ede4;line-height:1.25}}"
            f".hud .day{{font-size:56px;font-weight:900;color:#ff4d4d}}"
            f".hud .strip{{font-size:40px;font-weight:700;color:#f3ede4;opacity:.92;padding-bottom:6px;margin-bottom:2px;border-bottom:3px solid rgba(243,237,228,.45);white-space:nowrap}}")
     return f'<!doctype html><meta charset="utf-8"><style>{css}</style>{"".join(parts)}'
@@ -368,13 +368,13 @@ def _esc(t):
 
 
 def measure_words(words: list[str], work: Path) -> dict[str, float]:
-    """Width in px of each distinct word as the caption draws it (Thmanyah Sans Black 104 px), measured in the same Chrome the plates use."""
+    """Width in px of each distinct word as the caption draws it (NJ Sans Black 104 px), measured in the same Chrome the plates use."""
     import compose as C
     res: dict[str, float] = {}
     html = plate_html([{"words": [w], "active": 0} for w in words], [])
 
     def go(pg):
-        pg.evaluate("document.fonts.load('900 104px thmanyahsans', 'هدى').then(() => document.fonts.ready).then(() => 1)")
+        pg.evaluate("document.fonts.load('900 104px njsans', 'هدى').then(() => document.fonts.ready).then(() => 1)")
         ws = pg.evaluate("Array.from(document.querySelectorAll('.cap .ln > span')).map(s => s.getBoundingClientRect().width)")
         res.update(dict(zip(words, ws)))
         return True
@@ -490,7 +490,7 @@ def caption_states(ep: Ep, tl: dict, script: dict, work: Path | None = None) -> 
         words = display_text(lines[ln_it["line"]]["text"]).split()
         if words:
             spoken.append((it, ln_it, words))
-    px = measure_words(sorted({w for _, _, ws in spoken for w in ws}), work)         # real Thmanyah widths: a sentence is wrapped to what fits, not to a guess
+    px = measure_words(sorted({w for _, _, ws in spoken for w in ws}), work)         # real NJ-Font widths: a sentence is wrapped to what fits, not to a guess
     margin = 2 * 0.22 * CAP_FONT_PX
     width_fn = lambda ws: sum(px[w] for w in ws) + margin * len(ws)
     starts_sorted = sorted(l_["voice_t0"] for _, l_, _w in spoken)

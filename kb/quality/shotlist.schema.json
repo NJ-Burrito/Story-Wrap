@@ -365,7 +365,7 @@
      "description": "live-loop: seconds of the last piece looped (forward then back)."
     }
    },
-   "description": "EP-CHOICE: the viewer's two choices (series.md episode engine), a comment prompt, Thmanyah, inside the safe zone."
+   "description": "EP-CHOICE: the viewer's two choices (series.md episode engine), a comment prompt, NJ-Font, inside the safe zone."
   }
  }
 }

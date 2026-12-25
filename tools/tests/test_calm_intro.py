@@ -193,7 +193,7 @@ def test_layout_prefers_the_place_the_character_hides_least():
 
 
 def test_measure_problems_cover_text_read_and_isolation():
-    good = {"fonts_ok": True, "text_boxes": [{"text": "هدى", "family": '"thmanyahserifdisplay"'}], "texts": {"name": "هدى"}, "placed_boxes": [{"layer": "name", "inside_safe": True}],
+    good = {"fonts_ok": True, "text_boxes": [{"text": "هدى", "family": '"njserifdisplay"'}], "texts": {"name": "هدى"}, "placed_boxes": [{"layer": "name", "inside_safe": True}],
             "visible_share": 0.9, "silhouette_share": 0.2, "full_read_window_s": 2.5, "read_budget_s": 1.9, "words": 5, "duration_s": 6.0}
     assert ci.measure_problems(good) == []
     for patch, tag in (({"fonts_ok": False}, "INTRO-TEXT"), ({"text_boxes": [{"text": "x", "family": "Arial"}]}, "INTRO-TEXT"), ({"visible_share": 0.4}, "INTRO-TEXT"),

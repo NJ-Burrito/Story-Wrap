@@ -42,7 +42,7 @@ By [Nader Alzghoul (NJ-Burrito)](https://nj-burrito.github.io/) · [Website](htt
 > 🎞️ **What:** a toolkit that takes a story idea to a short animated Arabic reel.\
 > 🙋 **Who:** creators, educators, Arabic storytellers and developers who want to make their own reels.\
 > 🚀 **Start:** five lines in a terminal. [Go ↓](#start)\
-> 🧰 **You bring:** Claude Code, an NVIDIA GPU, your own fonts and characters.
+> 🧰 **You bring:** Claude Code, an NVIDIA GPU, your own characters.
 
 > ملخص بالعربية: Story-Wrap أداة مفتوحة المصدر تعمل مع Claude Code، تحوّل فكرتك إلى ريل قصصي متحرك: نص، صوت، رسوم، مؤثرات، ثم نشر. مجانية برخصة MIT، وعليك أن تحضر Claude Code وبطاقة رسومية وخطوطك وشخصياتك. المستودع يحتوي الأداة فقط؛ حلقاتك وخطوطك وصوتياتك وبياناتك تبقى عندك. تحتاج سطر الأوامر وClaude Code، فهذه أداة وليست محررًا بالنقر.
 
@@ -73,7 +73,7 @@ uv run tools/daily.py --help
 
 - 🪟 On Windows, set `PYTHONUTF8=1`.
 - 🐍 Python scripts run with uv, never pip: `uv run --with <deps> tools/<script>.py`.
-- 📄 Before your first reel you supply fonts, characters and worlds, a voice reference clip and account tokens. Each has an example file in `config/`.
+- 📄 Before your first reel you supply characters and worlds, a voice reference clip and account tokens. Each has an example file in `config/`.
 
 ---
 
@@ -103,7 +103,7 @@ Each stage leaves a file the next one reads. Start with [`pipelines/RUNBOOK.md`]
 - ✅ **Checked before it posts.** Script, voice, every shot and the final reel pass machine gates.
 - ✅ **Dry run by default.** Posting does nothing until you pass `--go`, and only to accounts you own.
 - ✅ **Your tokens, official APIs.** Instagram, Facebook Page and YouTube, with your own apps. Credentials live only in `~/.config/story-wrap/`, never in the repo.
-- ✅ **You own what it makes.** No fonts, characters, voices or art are bundled.
+- ✅ **You own what it makes.** No characters, voices or art are bundled; the fonts are NJ-Font (SIL OFL).
 - ✅ **Free.** MIT, and no paid service is called. Your Claude Code usage is yours.
 
 ---
@@ -119,7 +119,7 @@ Each stage leaves a file the next one reads. Start with [`pipelines/RUNBOOK.md`]
 | 🟩 | **Node and a browser** | Node 18 or newer, and a Chromium for rendering. |
 | 🎬 | **ffmpeg** | For audio and video. |
 | 🖥️ | **A GPU** | NVIDIA, about 4 GB of free video memory, for the local voice engine. It installs into its own environment; the steps are in [`pipelines/VOICE.md`](pipelines/VOICE.md). |
-| 📁 | **Your own assets** | Fonts, characters, worlds, and one CC0 reference clip per voice with its provenance. |
+| 📁 | **Your own assets** | Characters, worlds, and one CC0 reference clip per voice with its provenance. |
 | 🔑 | **Accounts, to post** | Meta and Google developer apps and tokens for Instagram, a Facebook Page and YouTube. Skip them and nothing posts. |
 | 🪟 | **System** | Developed and tested on Windows. macOS and Linux are not tested. |
 
@@ -142,7 +142,7 @@ Schedule and board settings: `config/schedule.example.json`, `config/board-confi
 <details>
 <summary>🚫 Not included (bring your own)</summary>
 
-- **Fonts.** No font files are shipped. Put your own licensed Arabic fonts in `assets/fonts/` (or point `SW_FONTS` at them).
+- **Fonts.** [NJ-Font](https://nj-burrito.github.io/NJ-Font/) ships in `assets/fonts/` under the SIL Open Font License ([licence](assets/fonts/OFL-NJ-Font.txt)).
 - **Characters and worlds.** `tools/render/characters/` and `tools/render/worlds/` hold only READMEs; add your own cast and sets.
 - **Voices, audio, reference images and videos.** None are included.
 - **Third-party skills with a licence conflict.** `svg-character-animation` and `character-rigging` (from
@@ -215,11 +215,11 @@ One example of what you can make. It is not part of the toolkit.
 | 🏠 [Portfolio](https://nj-burrito.github.io/) | Nader's work |
 | 🧪 [QA-Wrap](https://nj-burrito.github.io/QA-Wrap/) | Browser bug-report recorder |
 | 📑 [Business-Wrap](https://nj-burrito.github.io/Business-Wrap/) | Requirements documents in Arabic and English |
-| 🧠 [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/) | Working method for Claude Code |
-| 🪢 [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/) | On-screen whip for Claude Code |
+| 🧠 [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/) | A working method in 63 skills |
+| 🪢 [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/) | An on-screen whip for Windows |
 | 💼 [Profile-Wrap](https://nj-burrito.github.io/Profile-Wrap/) | LinkedIn posts, your approval first |
 | 🧹 [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/) | Free Windows RAM cleaner |
 | 🗂️ [NJ-Sort](https://nj-burrito.github.io/NJ-Sort/) | Keeps Windows desktop icons where you put them, even after File Explorer restarts |
 | 🖼️ [NJ-Wallpaper](https://nj-burrito.github.io/NJ-Wallpaper/) | Light live wallpaper for Windows: your video or picture behind the icons, with a seasonal pet |
-| 🎩 [Open Camera](https://nj-burrito.github.io/Open-Camera/) | Webcam effects for Windows: 253 hats, glasses, rooms and looks, several at once, for calls, streams and recordings |
+| 🎩 [NJ-Camera](https://nj-burrito.github.io/NJ-Camera/) | Webcam effects for Windows: 253 hats, glasses, rooms and looks, several at once, for calls, streams and recordings |
 | 🔤 [NJ-Font](https://nj-burrito.github.io/NJ-Font/) | Four free font families for Arabic and Latin, built from open fonts |

@@ -72,7 +72,7 @@ Data in, a normal `tools/shot.py` shot folder out. It carries `"format": "calm"`
 | `insert_depth` | a prop close-up with real depth: far set, counter, the prop with a flat 2D shadow, a dark occluder, a slow dolly | `character` `target=prop:<tag\|key\|cards>` (kit `hero` entry) |
 | `reaction_closeup` | one expression turns into another | `character` `expression` `expression_to` `change_at` |
 | `two_shot` | two people, hands apart (no touch) | `characters=a,b` `expressions` `gap` |
-| `title_card` `day_card` `recap_card` `choice_card` `follow_card` | the wrapper, Thmanyah text | see `tools/calm_cards.py` |
+| `title_card` `day_card` `recap_card` `choice_card` `follow_card` | the wrapper, NJ-Font text | see `tools/calm_cards.py` |
 | `choice_split` | C4: question and two choices in the bottom half, the top half cuts between two close-ups | `question` `choice1` `choice2` |
 | `object_card` | C3: a brass plate for the written object; the caption is engraved on it | `heading` |
 | `intro_freeze` | C10: a character's FIRST appearance: the `freeze` cut (riser and hit), the frame frozen, a grey rim and halo around them, the rest dimmed, hand-drawn graffiti (name + one bible line), the music dips | plan key `intros` (below); built by `tools/calm_intro.py` from the scene before it |

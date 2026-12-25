@@ -533,11 +533,11 @@ def test_register_script_matches_the_schedule_and_registers_nothing_in_dry_run()
     assert r.stdout.count("[dry run]") == len(mine) and "[skip] StoryWrap-Autopilot" in r.stdout
 
 
-def test_page_has_five_tabs_thmanyah_and_no_other_font():
+def test_page_has_five_tabs_nj_font_and_no_other_font():
     html = (REPO / "board" / "index.html").read_text(encoding="utf-8")
     for tab in ("Today", "📸 Instagram", "📘 Facebook", "▶️ YouTube", "Schedule", "Health"):      # Posts and Comments moved into the platform tabs (2026-10-26)
         assert f'"{tab}"' in html
-    assert "Thmanyah Sans" in html and "Thmanyah Serif Display" in html and "Cairo" not in html
+    assert "NJ Sans" in html and "NJ Serif Display" in html and "Cairo" not in html
     assert "innerHTML" in html and html.count("esc(") > 40                              # comment text is escaped before it reaches the page
     assert (REPO / "board" / "serve.py").is_file()
 

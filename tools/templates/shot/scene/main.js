@@ -327,8 +327,8 @@ function drawTextPlate(F, f) {
   { const h = m(TAGW / 2, .012); ctx.beginPath(); ctx.arc(h.x, h.y, Math.max(2, .005 * h.s), 0, 6.3); ctx.fillStyle = "#3a2c22"; ctx.fill(); }
   const box = textBoxes(F);
   ctx.save(); const o = m(TAGW / 2, 0); ctx.translate(o.x, o.y); ctx.rotate(F.ang); ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.direction = "rtl"; ctx.fillStyle = "#14100c";
-  const k = o.s; ctx.font = `700 ${(.036 * k).toFixed(1)}px thmanyahseriftext`; ctx.fillText("هدى", 0, .06 * k);
-  ctx.font = `700 ${(.0165 * k).toFixed(1)}px thmanyahsans`; ctx.fillStyle = "#3a0a06"; ctx.fillText("الخميس القادم", 0, .097 * k); ctx.restore();
+  const k = o.s; ctx.font = `700 ${(.036 * k).toFixed(1)}px njseriftext`; ctx.fillText("هدى", 0, .06 * k);
+  ctx.font = `700 ${(.0165 * k).toFixed(1)}px njsans`; ctx.fillStyle = "#3a0a06"; ctx.fillText("الخميس القادم", 0, .097 * k); ctx.restore();
   return box;
 }
 function textBoxes(F) { const c = Math.cos(F.ang), s = Math.sin(F.ang), m = (x, y) => { const w = [F.o[0] + x * c - y * s, F.o[1] + x * s + y * c, F.o[2]]; return P(w[0], w[1], w[2]); };

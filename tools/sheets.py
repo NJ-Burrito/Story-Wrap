@@ -26,8 +26,8 @@ ROOT = TOOLS.parent
 GPU_ARGS = ["--use-angle=d3d11", "--enable-gpu-rasterization", "--ignore-gpu-blocklist", "--enable-unsafe-swiftshader=false"]
 SAFE_ID = re.compile(r"^[a-z0-9][a-z0-9-]*$")
 PAGE_W, PAGE_H, DSF = 1754, 1240, 2     # A4 landscape at 150 dpi in SVG units, x2 = 3508 x 2480 px = A4 at 300 dpi
-FONT_FACES = [("thmanyahsans", "Regular", 400), ("thmanyahsans", "Medium", 500), ("thmanyahsans", "Bold", 700), ("thmanyahserifdisplay", "Bold", 700),
-              ("thmanyahserifdisplay", "Black", 900), ("thmanyahseriftext", "Regular", 400), ("thmanyahseriftext", "Bold", 700)]
+FONT_FACES = [("njsans", "Regular", 400), ("njsans", "Medium", 500), ("njsans", "Bold", 700), ("njserifdisplay", "Bold", 700),
+              ("njseriftext", "Regular", 400), ("njseriftext", "Bold", 700)]
 
 
 def font_css(base: str = "") -> str:

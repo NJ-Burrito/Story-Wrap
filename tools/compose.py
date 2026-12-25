@@ -7,7 +7,7 @@
   uv run tools/compose.py init     <series>/<ep>          scaffold outline.md + shotlist.json (never overwrites)
   uv run tools/compose.py plan     <ep>                   validate shotlist vs script, timeline, 30-60 s        -> work/episodes/<ep>/plan.json
   uv run tools/compose.py audio    <ep> [--silent]        voice takes + SFX + music bed, ducking, loudness      -> audio/mix.wav, audio/audio.json
-  uv run tools/compose.py captions <ep>                   Arabic caption plates, RTL, Thmanyah, safe zones      -> captions/*.png, captions.json
+  uv run tools/compose.py captions <ep>                   Arabic caption plates, RTL, NJ-Font, safe zones      -> captions/*.png, captions.json
   uv run tools/compose.py assemble <ep>                   shots + transitions + captions + audio, NVENC         -> assembled.mp4
   uv run tools/compose.py end      <ep>                   choice end card appended                              -> end/card.png, end.json, episode.mp4
   uv run tools/compose.py gate     <ep> [--skip-render-gate]   EP-* checks + tools/quality_gate.py render       -> gate/report.json
@@ -643,17 +643,17 @@ def inside(box, rect, tol=1.0) -> bool:
 # ------------------------------------------------------------------ chrome rendering (plates, end card)
 def font_css(scale: float) -> str:
     css = []
-    for fam, wt, f in (("thmanyahsans", 500, "Medium"), ("thmanyahsans", 700, "Bold"), ("thmanyahsans", 900, "Black"),
-                       ("thmanyahserifdisplay", 700, "Bold"), ("thmanyahserifdisplay", 900, "Black")):
+    for fam, wt, f in (("njsans", 500, "Medium"), ("njsans", 700, "Bold"), ("njsans", 900, "Black"),
+                       ("njserifdisplay", 700, "Bold")):
         p = FONTS / f"{fam}-{f}.woff2"
         css.append(f'@font-face{{font-family:"{fam}";src:url("{p.as_uri()}") format("woff2");font-weight:{wt}}}')
     return "".join(css)
 
 
 def need_fonts():
-    miss = [f for f in ("thmanyahsans-Bold.woff2", "thmanyahsans-Medium.woff2", "thmanyahserifdisplay-Black.woff2") if not (FONTS / f).is_file()]
+    miss = [f for f in ("njsans-Bold.woff2", "njsans-Medium.woff2", "njserifdisplay-Bold.woff2") if not (FONTS / f).is_file()]
     if miss:
-        raise StageFail("CAP-FONT", f"Thmanyah font file(s) missing in assets/fonts/: {', '.join(miss)} (git-ignored; Cairo or any fallback is banned)")
+        raise StageFail("CAP-FONT", f"NJ-Font file(s) missing in assets/fonts/: {', '.join(miss)} (bundled; Cairo or any fallback is banned)")
 
 
 def chrome_page(html: str, workdir: Path, W: int, H: int, fn):
@@ -667,7 +667,7 @@ def chrome_page(html: str, workdir: Path, W: int, H: int, fn):
         try:
             pg = b.new_page(viewport={"width": W, "height": H})
             pg.goto(hp.as_uri())
-            specs = ("700 40px thmanyahsans", "500 40px thmanyahsans", "900 40px thmanyahserifdisplay")
+            specs = ("700 40px njsans", "500 40px njsans", "700 40px njserifdisplay")
             pg.evaluate("Promise.all(%s.map(s => document.fonts.load(s, 'هدى'))).then(() => 1)" % json.dumps(list(specs)))
             for spec in specs:
                 if not pg.evaluate(f"document.fonts.check('{spec}')"):
@@ -688,7 +688,7 @@ def render_plates_chrome(items, outdir: Path, W: int, H: int) -> dict:
     html = (f'<!doctype html><meta charset="utf-8"><style>{font_css(s)}'
             f'html,body{{margin:0;background:transparent}}.p{{display:block;box-sizing:border-box;width:fit-content;max-width:{920 * s:.1f}px;margin:{10 * s:.1f}px;'
             f'padding:{20 * s:.1f}px {38 * s:.1f}px;border-radius:{28 * s:.1f}px;background:rgba({PLATE_BG[0]},{PLATE_BG[1]},{PLATE_BG[2]},{PLATE_ALPHA});'
-            f'color:rgb({PLATE_FG[0]},{PLATE_FG[1]},{PLATE_FG[2]});font-family:"thmanyahsans";font-weight:700;font-size:{fs}px;line-height:1.6;text-align:center;unicode-bidi:plaintext}}'
+            f'color:rgb({PLATE_FG[0]},{PLATE_FG[1]},{PLATE_FG[2]});font-family:"njsans";font-weight:700;font-size:{fs}px;line-height:1.6;text-align:center;unicode-bidi:plaintext}}'
             f'</style>{body}')
     res = {}
 
@@ -761,7 +761,7 @@ def stage_captions(ep: Ep) -> dict:
         w, h = r["w"], r["h"]
         x, y = round((W - w) / 2), round(bottom - h)
         caps.append({"line": l["id"], "png": rel(r["path"], ep.repo), "start": round(a, 3), "end": round(b, 3), "x": x, "y": y, "w": w, "h": h,
-                     "box": [x, y, x + w, y + h], "font": "thmanyahsans 700", "font_px_1080": r["font_px"], "rtl": True,
+                     "box": [x, y, x + w, y + h], "font": "njsans 700", "font_px_1080": r["font_px"], "rtl": True,
                      "plate_rgba": [*PLATE_BG, PLATE_ALPHA], "text_rgb": list(PLATE_FG),
                      "timing": "viseme track" if span else l["timing_source"], "text": display_text(l["text"]),
                      "spans_shots": l.get("spans_shots", [l["shot"]]), "cut_behaviour": "one overlay on the episode clock: stays put across cuts, no re-entry or animation at a cut"})
@@ -834,11 +834,11 @@ def end_html(card: dict, W: int, H: int, live: bool = False) -> str:
             f'html,body{{margin:0;width:{W}px;height:{H}px;background:{"transparent" if live else END_BG}}}'
             f'.w{{position:absolute;left:{r[0]:.0f}px;top:{r[1] + 20 * s:.0f}px;width:{r[2] - r[0]:.0f}px;height:{r[3] - r[1] - 40 * s:.0f}px;display:flex;flex-direction:column;justify-content:center;gap:{34 * s:.0f}px'
             f'{(";box-sizing:border-box;padding:" + format(24 * s, ".0f") + "px;border-radius:" + format(40 * s, ".0f") + "px;background:rgba(%d,%d,%d,%s)" % SCRIM_RGBA) if live else ""}}}'
-            f'.q{{font-family:"thmanyahserifdisplay";font-weight:900;font-size:{66 * s:.0f}px;line-height:1.5;color:{END_INK};text-align:center;padding:0 {10 * s:.0f}px}}'
-            f'.c{{display:flex;align-items:center;gap:{26 * s:.0f}px;padding:{26 * s:.0f}px {34 * s:.0f}px;border-radius:{34 * s:.0f}px;background:{CARD_BG};color:{CARD_INK};font-family:"thmanyahsans";font-weight:700;font-size:{54 * s:.0f}px;line-height:1.5}}'
+            f'.q{{font-family:"njserifdisplay";font-weight:700;font-size:{66 * s:.0f}px;line-height:1.5;color:{END_INK};text-align:center;padding:0 {10 * s:.0f}px}}'
+            f'.c{{display:flex;align-items:center;gap:{26 * s:.0f}px;padding:{26 * s:.0f}px {34 * s:.0f}px;border-radius:{34 * s:.0f}px;background:{CARD_BG};color:{CARD_INK};font-family:"njsans";font-weight:700;font-size:{54 * s:.0f}px;line-height:1.5}}'
             f'.b{{flex:0 0 auto;width:{92 * s:.0f}px;height:{92 * s:.0f}px;border-radius:50%;background:{CARD_INK};color:{CARD_BG};display:flex;align-items:center;justify-content:center;font-weight:900;font-size:{58 * s:.0f}px}}'
             f'.t{{flex:1 1 auto;text-align:right}}'
-            f'.p{{font-family:"thmanyahsans";font-weight:700;font-size:{46 * s:.0f}px;line-height:1.6;color:{END_INK};text-align:center}}'
+            f'.p{{font-family:"njsans";font-weight:700;font-size:{46 * s:.0f}px;line-height:1.6;color:{END_INK};text-align:center}}'
             f'</style><div class="w">{q}{ch}<div class="p" data-box="p" dir="rtl" lang="ar">{_esc(card["comment_prompt_ar"])}</div></div>')
 
 
@@ -981,7 +981,7 @@ def stage_gate(ep: Ep, skip_render_gate=False) -> dict:
     # EP-CAPTIONS
     probs, c_by = [], {c["line"]: c for c in caps["captions"]}
     if caps.get("engine") == "stub" and os.environ.get("NJ_COMPOSE_ALLOW_STUB") != "1":
-        probs.append("plates were drawn by the test stub, not Chrome with Thmanyah")
+        probs.append("plates were drawn by the test stub, not Chrome with NJ-Font")
     for l in plan["lines"]:
         c = c_by.get(l["id"])
         if not c:
@@ -995,15 +995,15 @@ def stage_gate(ep: Ep, skip_render_gate=False) -> dict:
             probs.append(f"{l['id']}: contrast {cr:.2f} < {CONTRAST_MIN}")
         if c["font_px_1080"] < CAP_FONT_MIN:
             probs.append(f"{l['id']}: font {c['font_px_1080']} px < {CAP_FONT_MIN}")
-        if not c.get("rtl") or "thmanyah" not in c["font"]:
-            probs.append(f"{l['id']}: not RTL Thmanyah")
+        if not c.get("rtl") or not c["font"].startswith("nj"):
+            probs.append(f"{l['id']}: not RTL NJ-Font")
         if c["end"] - c["start"] < (CALM_PLATE_MIN_S if calm else 0.3) or c["end"] > d or c["start"] < 0:
             probs.append(f"{l['id']}: bad window {c['start']}-{c['end']}")
     cs = sorted(caps["captions"], key=lambda c: c["start"])
     for a, b in zip(cs, cs[1:]):
         if b["start"] < a["end"]:
             probs.append(f"captions {a['line']} and {b['line']} overlap in time")
-    R.append(check_result("EP-CAPTIONS", "fail" if probs else "pass", "; ".join(probs[:6]) or f"{len(cs)} of {len(plan['lines'])} lines captioned, contrast >= {CONTRAST_MIN}, font >= {CAP_FONT_MIN} px, RTL Thmanyah, no overlap"))
+    R.append(check_result("EP-CAPTIONS", "fail" if probs else "pass", "; ".join(probs[:6]) or f"{len(cs)} of {len(plan['lines'])} lines captioned, contrast >= {CONTRAST_MIN}, font >= {CAP_FONT_MIN} px, RTL NJ-Font, no overlap"))
     # CAP-NO-TASHKEEL: every visible text (caption plates, end card) is free of diacritics and tatweel
     tk = [f"caption {c['line']}" for c in caps["captions"] if has_tashkeel(c.get("text"))]
     tk += [f"end card {k}" for k, v in (("question", end.get("question_ar")), ("comment prompt", end.get("comment_prompt_ar"))) if has_tashkeel(v)]

@@ -8,7 +8,7 @@ const Sheets = (() => {
   const GREY = {g1: "#ececec", g2: "#cfcfcf", g3: "#a8a8a8", g4: "#7a7a7a"};
   const fillOf = n => !n || n === "paper" ? "#fff" : n === "none" ? "none" : n === "ink" ? "#111" : (GREY[n] || n);
   const X = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-  const SERIF = "thmanyahserifdisplay, serif", SERIFT = "thmanyahseriftext, serif";
+  const SERIF = "njserifdisplay, serif", SERIFT = "njseriftext, serif";
   const J = u => fetch(u).then(r => { if (!r.ok) throw new Error(u + " " + r.status); return r.json(); });
   const r3 = v => Math.round(v * 1000) / 1000;
   let FRAME = null;   // current page object
@@ -381,7 +381,7 @@ const Sheets = (() => {
   }
 
   /* ---------- run ---------- */
-  const doc = P => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${PW} ${PH}" width="${PW}" height="${PH}" font-family="thmanyahsans, sans-serif"><title>${X(P.title)}</title><rect width="100%" height="100%" fill="#fff"/>${P.g.out.join("")}</svg>`;
+  const doc = P => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${PW} ${PH}" width="${PW}" height="${PH}" font-family="njsans, sans-serif"><title>${X(P.title)}</title><rect width="100%" height="100%" fill="#fff"/>${P.g.out.join("")}</svg>`;
   /* angle files (catalogue <char>/v1/angles/<id>.json, the per-angle layer order) are optional: absent = the figure's own order is printed; a file that exists but is not valid JSON, or a module that
      sets data.angles_required and has no file, stops the run with a message that names the file */
   async function loadAngleFiles(C, D, angles) {
@@ -395,7 +395,7 @@ const Sheets = (() => {
     return {files: out, found, missing};
   }
   async function run(kind, id) {
-    await document.fonts.ready; await Promise.all(["700 20px thmanyahserifdisplay", "900 20px thmanyahserifdisplay", "400 20px thmanyahsans", "700 20px thmanyahsans", "400 20px thmanyahseriftext"].map(f => document.fonts.load(f)));
+    await document.fonts.ready; await Promise.all(["700 20px njserifdisplay", "700 20px njserifdisplay", "400 20px njsans", "700 20px njsans", "400 20px njseriftext"].map(f => document.fonts.load(f)));
     if (kind === "world") {
       if (!WORLD) throw new Error("no world registered"); const pages = worldSheets(WORLD);
       return {sheets: pages.map(P => ({id: P.id, title: P.title, svg: doc(P), regions: P.regions, labels: P.labels})), measures: {locations: WORLD.sheet.locations.length, props: WORLD.sheet.props.length, materials: WORLD.sheet.materials.length},

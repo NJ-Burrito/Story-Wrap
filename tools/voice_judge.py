@@ -604,12 +604,12 @@ def cmd_page(judge, page):
 <section class="njs" id="narrator-search">
 <style>
 .njs{{margin:0 0 26px;padding:18px;border:2px solid var(--ink-acc);border-radius:16px;background:var(--card)}}
-.njs h2{{font-family:"thmanyahserifdisplay",serif;margin:0 0 4px;font-size:clamp(24px,4vw,34px)}}
+.njs h2{{font-family:"njserifdisplay",serif;margin:0 0 4px;font-size:clamp(24px,4vw,34px)}}
 .njs .njs-sub{{color:var(--soft);margin:0 0 12px}}
 .njs-grid{{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}}
 @media (max-width:1100px){{.njs-grid{{grid-template-columns:1fr}}}}
 .njs-card{{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg)}}
-.njs-card h3{{font-family:"thmanyahserifdisplay",serif;margin:0 0 4px;font-size:1.15rem}}
+.njs-card h3{{font-family:"njserifdisplay",serif;margin:0 0 4px;font-size:1.15rem}}
 .njs-src,.njs-num{{color:var(--soft);font-size:.88rem;margin:4px 0}}
 .njs-line{{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:.9rem}}
 .njs-line span{{min-width:100px}}
@@ -617,7 +617,7 @@ def cmd_page(judge, page):
 .njs-join span{{font-weight:700}}
 .njs-pick{{margin:10px 0 0;font-weight:700}}
 .njs details{{font-size:.88rem;margin-top:6px}}
-.njs-ar{{font-family:"thmanyahseriftext",serif;margin:0 0 6px;font-size:1rem;color:var(--soft)}}
+.njs-ar{{font-family:"njseriftext",serif;margin:0 0 6px;font-size:1rem;color:var(--soft)}}
 </style>
 <h2>🎙️ Narrator search: top 3 of {n} voices</h2>
 <p class="njs-sub">🔎 {n} voices measured from {ns} sources · 🎯 radio-broadcaster target: deep, warm, calm, clean · 🤖 picked by numbers only: no model listened, your ear decides · ⏱️ {html.escape(t3["generated"][11:19])}</p>

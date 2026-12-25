@@ -53,7 +53,7 @@ def pseudo_plates(states: list[dict]) -> list[dict]:
 
 
 def plate_px_width(st: dict, px: dict[str, float]) -> float:
-    """The widest row of a plate as the plate draws it: Thmanyah widths measured in Chrome, the per-word margin of stage_captions, the plate padding."""
+    """The widest row of a plate as the plate draws it: NJ-Font widths measured in Chrome, the per-word margin of stage_captions, the plate padding."""
     margin = 2 * 0.22 * cc.CAP_FONT_PX
     rows = [sum(px.get(w, 0.0) + margin for w in (st["words"][j] for j in row)) for row in st["lines"]]
     return (max(rows) if rows else 0.0) + SIDE_PAD_PX

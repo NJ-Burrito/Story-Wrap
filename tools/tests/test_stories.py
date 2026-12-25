@@ -267,9 +267,9 @@ def test_vote_due_posts_a_fresh_decision_and_skips_an_old_one(tmp_path, fake):
     assert out["E01"].startswith("skipped") and not (w2 / "stories.json").exists()
 
 
-def test_card_html_is_thmanyah_escaped_and_has_no_hashtag():
+def test_card_html_is_nj_font_escaped_and_has_no_hashtag():
     h = stories.card_html("vote", ["نتيجة <b>", "«x» & y", "z"])
-    assert "thmanyahsans" in h and "thmanyahserifdisplay" in h and "&lt;b&gt;" in h and "&amp;" in h and "Cairo" not in h
+    assert "njsans" in h and "njserifdisplay" in h and "&lt;b&gt;" in h and "&amp;" in h and "Cairo" not in h
     a = stories.card_html("announce", ["الحلقة ١ الآن على الصفحة"])
     assert "transparent" in a and 'dir="rtl"' in a
 

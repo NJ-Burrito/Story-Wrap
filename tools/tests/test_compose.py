@@ -1,5 +1,5 @@
 """tools/compose.py: unit tests and an end-to-end run on tiny synthetic fixtures (test-pattern clips, sine audio, 270x480).
-Plates are drawn by the test stub unless Chrome + playwright + the Thmanyah fonts are present (then one extra test uses the real engine).
+Plates are drawn by the test stub unless Chrome + playwright + the NJ-Font files are present (then one extra test uses the real engine).
 Run: uv run --no-project --with pytest --with numpy --with pillow --with scipy --with jsonschema --with playwright pytest tools/tests/test_compose.py -q"""
 import json
 import re
@@ -358,7 +358,7 @@ def test_pipeline_end_to_end_no_voice(tmp_path, env, capsys):
     assert all(st[k] == "pass" for k in ("EP-LENGTH", "EP-HOOK", "EP-CAPTIONS", "EP-SAFEZONE", "EP-LOUDNESS", "EP-CHOICE", "EP-MUSIC-LICENCE")), st
     assert st["EP-VOICE"] == "warn" and st["EP-RENDER-GATE"] == "skip" and rep["complete"] is False
     caps = J(w / "captions.json")["captions"]
-    assert len(caps) == 3 and all(c["rtl"] and "thmanyah" in c["font"] for c in caps)
+    assert len(caps) == 3 and all(c["rtl"] and c["font"].startswith("nj") for c in caps)
     ss = J(w / "STATE.json")["stages"]
     assert all(ss[s]["status"] == "ok" for s in ("plan", "audio", "captions", "assemble", "end", "gate"))
 
@@ -492,16 +492,16 @@ def chrome_ok():
         import playwright.sync_api as p
         with p.sync_playwright() as pw:
             pw.chromium.launch().close()
-        return all((compose.FONTS / f).is_file() for f in ("thmanyahsans-Bold.woff2", "thmanyahsans-Medium.woff2", "thmanyahserifdisplay-Black.woff2"))
+        return all((compose.FONTS / f).is_file() for f in ("njsans-Bold.woff2", "njsans-Medium.woff2", "njserifdisplay-Bold.woff2"))
     except Exception:
         return False
 
 
-@pytest.mark.skipif(not chrome_ok(), reason="playwright Chromium or Thmanyah fonts not available")
+@pytest.mark.skipif(not chrome_ok(), reason="playwright Chromium or NJ-Font files not available")
 def test_real_chrome_plates_and_card(tmp_path, monkeypatch):
     monkeypatch.setenv("NJ_COMPOSE_CPU", "1")
     repo = make_repo(tmp_path)
-    assert run_all(repo) == 0                # no stub env: Thmanyah plates and card, contrast measured from the pixels
+    assert run_all(repo) == 0                # no stub env: NJ-Font plates and card, contrast measured from the pixels
     st = {c["id"]: c["status"] for c in J(repo / "work/episodes/E01/gate/report.json")["checks"]}
     assert st["EP-CAPTIONS"] == st["EP-CHOICE"] == st["EP-SAFEZONE"] == "pass"
 

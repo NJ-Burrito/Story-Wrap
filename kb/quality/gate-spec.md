@@ -360,7 +360,7 @@ Command: `uv run tools/compose.py gate <ep>` (after `plan, audio, captions, asse
 |---|---|---|
 | `EP-LENGTH` | 30 to 60 s | the owner 2026-10-22; Instagram advice (reels.md section 1) |
 | `EP-HOOK` | story event declared at <= 2.0 s and >= 60% of 12 fps steps in the first 2 s of shot 1 move >= 5% of 8 px blocks | reels.md section 2; motion definition from `low_motion_window_share` (house default) |
-| `EP-CAPTIONS` | one plate per script line; contrast >= 4.5; font >= 40 px (at 1080 wide); RTL Thmanyah; no two plates at once | WCAG AA; CLAUDE.md "Caption every spoken line" |
+| `EP-CAPTIONS` | one plate per script line; contrast >= 4.5; font >= 40 px (at 1080 wide); RTL NJ-Font; no two plates at once | WCAG AA; CLAUDE.md "Caption every spoken line" |
 | `EP-SAFEZONE` | caption and end-card text boxes, and declared face boxes, inside x 5%..95%, y 14%..65% | top/bottom: third-party attribution to Meta, unverified (Q-05); sides: house default |
 | `EP-LOUDNESS` | -14 +-1 LUFS integrated, true peak <= -1.0 dBTP, on the final AAC | measured -14.1 LUFS on 3 of 4 delivered benchmark reels (reels.md section 3); the ceiling is a house default |
 | `EP-CHOICE` | exactly two Arabic choices, Arabic comment prompt, card >= 2.5 s, text >= 44 px, contrast >= 4.5, the last frame of the video is the card | series.md episode engine |

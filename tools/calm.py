@@ -20,7 +20,7 @@ Actor templates (a character in the world-a set, 2D ink, the engine of tools/ren
   insert_depth       calm insert with real depth: 3-4 separated planes + a slow dolly   character target=prop:<tag|key|cards> [expression] [dist=1.6 win=<per prop> push=7 span=0.008 dim=0.2 occ=left|right|off]
   reaction_closeup   reaction close-up: one expression turns into another  character pose expression expression_to [change_at=0.45]
   two_shot           two-shot exchange, hands always apart (no touch) characters=a,b poses=p,q expressions=e,f [gap]
-Card templates (typographic cards in Thmanyah, tools/calm_cards.py):
+Card templates (typographic cards in NJ-Font, tools/calm_cards.py):
   title_card day_card recap_card choice_card follow_card choice_split object_card
 Beat template (tools/calm_intro.py):
   intro_freeze   C10: a character's first appearance freezes, a grey glow isolates them, graffiti names them   character name tag source=work/shots/<scene> [hold]
@@ -53,7 +53,7 @@ SIZES = {"wide": (0.62, "WS", 24), "mwide": (0.82, "MWS", 28), "medium": (1.0, "
 GAZES = {"camera": [0, 4], "down": [0, 20], "up": [0, -12], "left": [-14, 3], "right": [14, 3], "away": [-12, 6]}   # yaw, pitch in degrees (kit may override)
 BLINK_BANDS = {"calm": (10, 17), "joy": (12, 18), "sadness": (6, 10), "fear": (3, 30), "anger": (3, 6), "surprise": (0, 20), "suspicion": (6, 10), "relief": (6, 10), "bitter-joy": (6, 10)}
 EMOTIONS = ["calm", "joy", "sadness", "fear", "anger", "surprise", "disgust", "contempt", "shame", "longing", "relief", "suspicion", "dread", "bitter-joy", "wonder"]
-FONTS = ["700 40px thmanyahseriftext", "700 20px thmanyahsans", "500 16px thmanyahsans"]
+FONTS = ["700 40px njseriftext", "700 20px njsans", "500 16px njsans"]
 LIBRARY = ["core.js", "geom2d.js", "worlds/world-a.js", "face.js", "hands.js", "actors.js", "@scene", "trace-multi.js", "bootstrap-multi.js"]
 LIFE = {"lamp": 0.1, "flicker": 0.2, "dust": False, "world": 0.15}   # how much the set itself moves: calm shots keep it low (motion coverage <= 0.35, clusters <= 8: qg_checks.CALM)
 HAND_REACH_M = 0.9               # a character's hand reaches about this far from its root (arm 3 head units x the module's hu_m, rounded up)

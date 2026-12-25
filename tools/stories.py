@@ -203,26 +203,26 @@ def too_late(ep: str, platform: str, repo: Path, cur: datetime):
 # ---------------------------------------------------------------- cards and video (replaced in tests)
 def card_html(kind: str, lines: list) -> str:
     fam = []
-    for f, wt, n in (("thmanyahsans", 900, "Black"), ("thmanyahsans", 700, "Bold"), ("thmanyahserifdisplay", 900, "Black")):
+    for f, wt, n in (("njsans", 900, "Black"), ("njsans", 700, "Bold")):
         fam.append(f'@font-face{{font-family:"{f}";src:url("{(FONTS / f"{f}-{n}.woff2").as_uri()}") format("woff2");font-weight:{wt}}}')
     esc = lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")   # noqa: E731
     if kind == "announce":      # transparent overlay: one plate low in the frame, over the cover or the teaser
         body = f'<div id="p">{esc(lines[0])}</div>'
         css = ("html,body{margin:0;background:transparent}#p{position:absolute;left:90px;right:90px;bottom:300px;padding:44px 36px;text-align:center;color:#fff;"
-               "background:rgba(10,10,10,.78);font:900 84px/1.35 thmanyahsans;border-radius:12px}")
+               "background:rgba(10,10,10,.78);font:900 84px/1.35 njsans;border-radius:12px}")
     else:                       # vote result: an opaque ink-on-paper card
         body = f'<div id="a">{esc(lines[0])}</div><div id="b">{esc(lines[1])}</div><div id="c">{esc(lines[2])}</div>'
         css = ("html,body{margin:0;width:1080px;height:1920px;background:#f2ede3;color:#111}body{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:56px;"
-               "text-align:center;padding:0 90px;box-sizing:border-box}#a{font:700 64px/1.3 thmanyahsans}#b{font:900 112px/1.3 thmanyahserifdisplay}#c{font:700 52px/1.4 thmanyahsans;opacity:.75}")
+               "text-align:center;padding:0 90px;box-sizing:border-box}#a{font:700 64px/1.3 njsans}#b{font:700 112px/1.3 njserifdisplay}#c{font:700 52px/1.4 njsans;opacity:.75}")
     return f'<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><style>{"".join(fam)}{css}</style><body>{body}</body></html>'
 
 
 def _render(kind: str, lines: list, out_png: Path) -> Path:
-    """Draw the card with Chromium (Thmanyah, real Arabic shaping). announce = transparent PNG overlay; vote = opaque 1080x1920 PNG."""
+    """Draw the card with Chromium (NJ-Font, real Arabic shaping). announce = transparent PNG overlay; vote = opaque 1080x1920 PNG."""
     from playwright.sync_api import sync_playwright
-    for f in ("thmanyahsans-Black.woff2", "thmanyahsans-Bold.woff2", "thmanyahserifdisplay-Black.woff2"):
+    for f in ("njsans-Black.woff2", "njsans-Bold.woff2", "njserifdisplay-Bold.woff2"):
         if not (FONTS / f).is_file():
-            fail("ST-FONTS", f"Thmanyah font {f} missing in {FONTS}: a story card is never drawn with a fallback face")
+            fail("ST-FONTS", f"NJ-Font font {f} missing in {FONTS}: a story card is never drawn with a fallback face")
     out_png.parent.mkdir(parents=True, exist_ok=True)
     page = out_png.with_suffix(".html")
     page.write_text(card_html(kind, lines), encoding="utf-8")
@@ -231,9 +231,9 @@ def _render(kind: str, lines: list, out_png: Path) -> Path:
         try:
             pg = b.new_page(viewport={"width": W, "height": H})
             pg.goto(page.as_uri())
-            pg.evaluate("Promise.all(['900 40px thmanyahsans','700 40px thmanyahsans','900 40px thmanyahserifdisplay'].map(s => document.fonts.load(s, 'هدى'))).then(() => 1)")
-            if not pg.evaluate("document.fonts.check('900 40px thmanyahsans') && document.fonts.check('700 40px thmanyahsans')"):
-                fail("ST-FONTS", "Thmanyah did not load in the card page")
+            pg.evaluate("Promise.all(['900 40px njsans','700 40px njsans','700 40px njserifdisplay'].map(s => document.fonts.load(s, 'هدى'))).then(() => 1)")
+            if not pg.evaluate("document.fonts.check('900 40px njsans') && document.fonts.check('700 40px njsans')"):
+                fail("ST-FONTS", "NJ-Font did not load in the card page")
             pg.screenshot(path=str(out_png), omit_background=(kind == "announce"))
         finally:
             b.close()

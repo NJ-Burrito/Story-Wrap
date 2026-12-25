@@ -617,8 +617,8 @@ def cmd_page(judge, page):
 <section class="cj" id="cast-judge">
 <style>
 .cj{{margin:0 0 26px;padding:18px;border:2px solid var(--ink-acc);border-radius:16px;background:var(--card)}}
-.cj h2{{font-family:"thmanyahserifdisplay",serif;margin:0 0 4px;font-size:clamp(24px,4vw,34px)}}
-.cj h3{{font-family:"thmanyahserifdisplay",serif;margin:18px 0 4px;font-size:1.35rem}}
+.cj h2{{font-family:"njserifdisplay",serif;margin:0 0 4px;font-size:clamp(24px,4vw,34px)}}
+.cj h3{{font-family:"njserifdisplay",serif;margin:18px 0 4px;font-size:1.35rem}}
 .cj .cj-sub,.cj-who{{color:var(--soft);margin:2px 0}}
 .cj-note{{margin:10px 0;padding:10px 12px;border-radius:12px;border:1px dashed var(--ink-acc)}}
 .cj-grid{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}}
@@ -626,18 +626,18 @@ def cmd_page(judge, page):
 @media (max-width:760px){{.cj-grid{{grid-template-columns:1fr}}}}
 .cj-card{{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}}
 .cj-cur{{border-style:dashed;opacity:.92}}
-.cj-pick{{display:block;font-family:"thmanyahsans",sans-serif;cursor:pointer;margin-bottom:4px}}
+.cj-pick{{display:block;font-family:"njsans",sans-serif;cursor:pointer;margin-bottom:4px}}
 .cj-src,.cj-num{{color:var(--soft);font-size:.86rem;margin:4px 0}}
 .cj-line{{display:flex;align-items:center;gap:8px;margin:4px 0;font-size:.88rem}}
 .cj-line span{{min-width:92px}}
 .cj-line audio{{flex:1;min-width:0}}
 .cj-join span{{font-weight:700}}
-.cj-ar,.cj-ar-in{{font-family:"thmanyahseriftext",serif;color:var(--soft)}}
+.cj-ar,.cj-ar-in{{font-family:"njseriftext",serif;color:var(--soft)}}
 .cj-ar{{margin:0 0 6px;font-size:1rem}}
 .cj details{{font-size:.86rem;margin-top:6px}}
 .cj-bar{{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 0}}
 .cj-bar button{{font:inherit;padding:8px 14px;border-radius:10px;border:2px solid var(--ink-acc);background:var(--bg);cursor:pointer}}
-.cj-picked{{font-size:.9rem;color:var(--soft);font-family:"thmanyahsans",sans-serif}}
+.cj-picked{{font-size:.9rem;color:var(--soft);font-family:"njsans",sans-serif}}
 .cj-warn{{color:#b44}}
 #cj-out{{width:100%;min-height:70px;font-family:monospace;font-size:.85rem;display:none}}
 </style>

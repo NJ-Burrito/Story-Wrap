@@ -1,6 +1,6 @@
 # Story-Wrap tool: rules for agents working in this repository
 
-- This repository is the tool only: scripts, skills, pipelines, docs. Never commit episodes, series, renders, audience data, fonts, voices, reference media, account names, ids, tokens or personal paths.
+- This repository is the tool only: scripts, skills, pipelines, docs. Never commit episodes, series, renders, audience data, fonts (except the bundled NJ-Font, SIL OFL), voices, reference media, account names, ids, tokens or personal paths.
 - Every account id, handle, channel id, path and schedule comes from env or a git-ignored local file (`config/*.example.*` lists the keys). Never hard-code one.
 - Credentials only in `~/.config/story-wrap/`; no tool prints, logs or writes them.
 - Use `uv` for Python packages, never pip. Set `PYTHONUTF8=1` on Windows.

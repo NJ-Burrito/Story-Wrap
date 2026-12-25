@@ -1,4 +1,4 @@
-"""Calm card templates (owner, 2026-10-24, CLAUDE.md "Calm format": a recurring wrapper). Five typographic cards, all live text in Thmanyah:
+"""Calm card templates (owner, 2026-10-24, CLAUDE.md "Calm format": a recurring wrapper). Five typographic cards, all live text in NJ-Font:
 
   title_card    series title + a line under it                                  title [line] [accent]
   day_card      the HUD card: day counter, clock, place                         series day [clock] [place]
@@ -13,7 +13,7 @@
 
 Each is a shot folder that tools/shot.py runs like any other (shot.json "kind": "card", "format": "calm"; the stages keep their names):
   init/catalogue/camera/spec  nothing to look up: the card is text; spec checks the text rules (no tashkeel, one idea, safe area)
-  build   writes the card page (HTML) and checks the fonts load (Thmanyah, never a fallback)
+  build   writes the card page (HTML) and checks the fonts load (NJ-Font, never a fallback)
   trace   renders the card PNG once (Playwright, GPU raster) and measures every text box
   record  encodes the clip with ffmpeg (a 4 % push over the first half, then a held frame, and a fade; NVENC), exactly fps x duration frames
   gate    CARD-TASHKEEL, CARD-FONT, CARD-SAFE, CARD-CONTRAST, CARD-ONE-IDEA, CARD-FORMAT (calm profile: no motion threshold applies to a card)
@@ -159,7 +159,7 @@ def resolve(template: str, p: dict) -> dict:
 # ------------------------------------------------------------------ HTML
 def font_css() -> str:
     out = []
-    for fam, wt, f in (("thmanyahsans", 500, "Medium"), ("thmanyahsans", 700, "Bold"), ("thmanyahsans", 900, "Black"), ("thmanyahserifdisplay", 700, "Bold"), ("thmanyahserifdisplay", 900, "Black")):
+    for fam, wt, f in (("njsans", 500, "Medium"), ("njsans", 700, "Bold"), ("njsans", 900, "Black"), ("njserifdisplay", 700, "Bold")):
         out.append(f'@font-face{{font-family:"{fam}";src:url("{(FONTS / f"{fam}-{f}.woff2").as_uri()}") format("woff2");font-weight:{wt}}}')
     return "".join(out)
 
@@ -170,11 +170,11 @@ def card_html(card: dict) -> str:
     if card.get("backdrop_png"):
         bd = f'<div class="bd" style="background-image:url(\'{Path(card["backdrop_png"]).as_uri()}\')"></div>'
     css = (f"{font_css()}html,body{{margin:0;width:{W}px;height:{H}px;background:{GROUND};overflow:hidden}}"
-           f"body{{position:relative;font-family:'thmanyahsans';color:{INK};direction:rtl;text-align:center}}"
+           f"body{{position:relative;font-family:'njsans';color:{INK};direction:rtl;text-align:center}}"
            f".bd{{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.38;filter:saturate(.7)}}"
            f".vig{{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(0,0,0,0) 38%,rgba(0,0,0,.72) 100%)}}"
            f".box{{position:absolute;left:{SAFE['x0']}px;right:{W - SAFE['x1']}px;top:{SAFE['y0']}px;height:{SAFE['y1'] - SAFE['y0']}px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:36px}}"
-           f".big{{font-family:'thmanyahserifdisplay';font-weight:900;font-size:176px;line-height:1.25;color:{INK}}}"
+           f".big{{font-family:'njserifdisplay';font-weight:700;font-size:176px;line-height:1.25;color:{INK}}}"
            f".acc{{color:{ac}}}.mid{{font-weight:700;font-size:78px;line-height:1.4}}.small{{font-weight:500;font-size:56px;line-height:1.5;opacity:.9}}"
            f".pill{{font-weight:900;font-size:70px;line-height:1.3;padding:30px 60px;border-radius:999px;border:6px solid {ac};background:rgba(0,0,0,.45);width:760px;box-sizing:border-box}}"
            f".tag{{display:inline-block;color:{ac};margin-inline-start:22px}}.tagred{{display:inline-block;font-weight:900;font-size:64px;color:#fff;background:{ac};padding:8px 34px;border-radius:14px}}")
@@ -193,11 +193,11 @@ def card_html(card: dict) -> str:
     if t == "object_card":    # C3: a brass plate, engraved: the narrator's words appear on it (calm_compose, caption style "object")
         css += (f".box{{top:560px;height:640px;left:90px;right:90px;justify-content:flex-start;padding-top:36px;box-sizing:border-box;border:10px double {ac};border-radius:26px;"
                 f"background:linear-gradient(160deg,#3a2c1b,#241a10 60%,#1a130b);box-shadow:inset 0 0 60px rgba(0,0,0,.7),0 0 70px rgba(232,185,74,.22)}}"
-                f".plate-h{{font-family:'thmanyahserifdisplay';font-weight:900;font-size:60px;line-height:1.3;color:{ac};letter-spacing:.02em;width:70%;border-bottom:4px solid {ac};padding-bottom:10px}}"
+                f".plate-h{{font-family:'njserifdisplay';font-weight:700;font-size:60px;line-height:1.3;color:{ac};letter-spacing:.02em;width:70%;border-bottom:4px solid {ac};padding-bottom:10px}}"
                 f".rivet{{position:absolute;z-index:2;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7dc8a,#8a6a1f 70%);box-shadow:0 3px 6px rgba(0,0,0,.6)}}")
     if t == "cover_card":    # DESIGN.md 2.6: black ink on paper, a big numeral, the series name small beneath, the object as a flat silhouette behind; no border, no mark
         css += (f"html,body{{background:{PAPER}}}body{{color:{GROUND}}}.vig{{display:none}}.box{{top:{COVER_SQUARE[1]}px;height:{COVER_SQUARE[3] - COVER_SQUARE[1]}px;left:{SAFE['x0']}px;right:{W - SAFE['x1']}px;gap:10px}}"
-                f".numeral{{font-family:'thmanyahserifdisplay';font-weight:900;font-size:520px;line-height:1.05;color:{GROUND}}}.series{{font-weight:900;font-size:84px;line-height:1.3;color:{GROUND}}}"
+                f".numeral{{font-family:'njserifdisplay';font-weight:700;font-size:520px;line-height:1.05;color:{GROUND}}}.series{{font-weight:900;font-size:84px;line-height:1.3;color:{GROUND}}}"
                 f".sil{{position:absolute;left:0;top:{COVER_SQUARE[1]}px;width:{W}px;height:{COVER_SQUARE[3] - COVER_SQUARE[1]}px;background-size:contain;background-repeat:no-repeat;background-position:center;opacity:.13}}")
     if t == "cover_card":
         sil = ('<div class="sil" style="background-image:url(&quot;' + Path(card["object_png"]).as_uri() + '&quot;)"></div>') if card.get("object_png") else ""
@@ -269,9 +269,9 @@ def object_png(card: dict, work: Path) -> str | None:
 
 
 def need_fonts():
-    miss = [f for f in ("thmanyahsans-Bold.woff2", "thmanyahsans-Medium.woff2", "thmanyahsans-Black.woff2", "thmanyahserifdisplay-Black.woff2") if not (FONTS / f).is_file()]
+    miss = [f for f in ("njsans-Bold.woff2", "njsans-Medium.woff2", "njsans-Black.woff2", "njserifdisplay-Bold.woff2") if not (FONTS / f).is_file()]
     if miss:
-        raise StageFail("CARD-FONT", f"Thmanyah font file(s) missing in assets/fonts/: {', '.join(miss)} (git-ignored; Cairo or any fallback is banned)")
+        raise StageFail("CARD-FONT", f"NJ-Font file(s) missing in assets/fonts/: {', '.join(miss)} (bundled; Cairo or any fallback is banned)")
 
 
 def render_png(sd: Path, card: dict) -> dict:
@@ -291,7 +291,7 @@ def render_png(sd: Path, card: dict) -> dict:
         try:
             pg = b.new_page(viewport={"width": W, "height": H})
             pg.goto(page.as_uri())
-            specs = ("500 40px thmanyahsans", "700 40px thmanyahsans", "900 40px thmanyahsans", "900 40px thmanyahserifdisplay")
+            specs = ("500 40px njsans", "700 40px njsans", "900 40px njsans", "700 40px njserifdisplay")
             pg.evaluate("Promise.all(%s.map(s => document.fonts.load(s, 'هدى'))).then(() => 1)" % json.dumps(list(specs)))
             res["fonts_ok"] = all(pg.evaluate(f"document.fonts.check('{s}')") for s in specs)
             res["boxes"] = pg.evaluate("""() => [...document.querySelectorAll('#box > *')].map(e => {
@@ -355,7 +355,7 @@ def encode_moving(sd: Path, card: dict, dur: float, out: Path) -> Path:
         try:
             pg = b.new_page(viewport={"width": W, "height": H})
             pg.goto(page.as_uri())
-            pg.evaluate("Promise.all(['500 40px thmanyahsans','700 40px thmanyahsans','900 40px thmanyahsans','900 40px thmanyahserifdisplay'].map(s => document.fonts.load(s, 'هدى'))).then(() => 1)")
+            pg.evaluate("Promise.all(['500 40px njsans','700 40px njsans','900 40px njsans','700 40px njserifdisplay'].map(s => document.fonts.load(s, 'هدى'))).then(() => 1)")
             pg.screenshot(path=str(ov), omit_background=True)
         finally:
             b.close()
@@ -404,10 +404,10 @@ def check_card(card: dict, meas: dict) -> list[str]:
         if has_tashkeel(v):
             f.append(f"CARD-TASHKEEL {k} carries tashkeel")
     if not meas.get("fonts_ok"):
-        f.append("CARD-FONT a Thmanyah face did not load: refusing to render with a fallback")
+        f.append("CARD-FONT an NJ face did not load: refusing to render with a fallback")
     for b in meas.get("boxes", []):
-        if not all(x in b["family"].lower() for x in ("thmanyah",)):
-            f.append(f"CARD-FONT text '{b['text'][:20]}' is set in {b['family']}, not Thmanyah")
+        if not b["family"].strip('"\'').lower().startswith("nj"):
+            f.append(f"CARD-FONT text '{b['text'][:20]}' is set in {b['family']}, not NJ-Font")
         if card["template"] != "cover_card" and (b["x0"] < SAFE["x0"] - 1 or b["x1"] > SAFE["x1"] + 1 or b["y0"] < SAFE["y0"] - 1 or b["y1"] > SAFE["y1"] + 1):   # a cover is a grid still, not a Reel frame: COVER-SQUARE below replaces the Reels safe area
             f.append(f"CARD-SAFE text '{b['text'][:20]}' box ({b['x0']:.0f},{b['y0']:.0f},{b['x1']:.0f},{b['y1']:.0f}) leaves the Reels safe area {SAFE}")
         if b["font_px"] < 54:
@@ -555,7 +555,7 @@ LIT_STATES = ("question", "choice1", "choice2", "hook")   # hook: both choices l
 
 def lit_plates(card: dict, outdir: Path) -> list[dict]:
     """Screenshot the lit state of each part of a choice_split card as a transparent PNG at its exact place (overlay it on the card video).
-    Returns [{state, png, x, y, w, h}]. Thmanyah is loaded from assets/fonts; a missing face refuses (never a fallback)."""
+    Returns [{state, png, x, y, w, h}]. NJ-Font is loaded from assets/fonts; a missing face refuses (never a fallback)."""
     from playwright.sync_api import sync_playwright
     need_fonts()
     outdir.mkdir(parents=True, exist_ok=True)
@@ -567,7 +567,7 @@ def lit_plates(card: dict, outdir: Path) -> list[dict]:
         try:
             pg = b.new_page(viewport={"width": W, "height": H})
             pg.goto(page.as_uri())
-            pg.evaluate("Promise.all(['500 40px thmanyahsans','700 40px thmanyahsans','900 40px thmanyahsans'].map(s => document.fonts.load(s, 'هدى'))).then(() => 1)")
+            pg.evaluate("Promise.all(['500 40px njsans','700 40px njsans','900 40px njsans'].map(s => document.fonts.load(s, 'هدى'))).then(() => 1)")
             for st in LIT_STATES:
                 idx = {"question": [0], "choice1": [1], "choice2": [2], "hook": [1, 2]}[st]
                 pg.evaluate("""(idx) => { const kids = [...document.querySelectorAll('#box > *')];

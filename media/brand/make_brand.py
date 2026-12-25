@@ -1,9 +1,9 @@
 """Story-Wrap brand set generator.
 
 Draws the mark as SVG, renders PNG/ICO with headless Chromium, outlines the wordmark from the
-installed Thmanyah serif display Black font (read only, never copied into the repo).
+bundled NJ Serif Display Bold font (assets/fonts/).
 
-  PYTHONUTF8=1 uv run --with pillow --with playwright --with fonttools python media/brand/make_brand.py \
+  PYTHONUTF8=1 uv run --with pillow --with playwright --with fonttools --with brotli python media/brand/make_brand.py \
       [--out DIR] [--sheet SHEET.png] [--font PATH]
 
 Default --out is the folder of this script. Needs `playwright install chromium` once.
@@ -22,10 +22,10 @@ OPEN = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512
 def find_font(explicit):
     if explicit:
         return Path(explicit)
-    p = Path(os.environ.get("LOCALAPPDATA", "")) / "Microsoft/Windows/Fonts/thmanyahserifdisplay-Black.otf"
+    p = Path(__file__).resolve().parents[2] / "assets" / "fonts" / "njserifdisplay-Bold.woff2"
     if p.exists():
         return p
-    sys.exit("Thmanyah serif display Black not found; pass --font")
+    sys.exit("NJ Serif Display Bold not found; pass --font")
 
 
 def mark(uid, detail=True, square=False):

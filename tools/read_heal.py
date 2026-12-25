@@ -1,7 +1,7 @@
 """tools/read_heal.py - the animatic's reading-time findings fed back into the plan (R-503, the owner 2026-10-30: "fix the stopping issue, never stop again").
 
 The plan estimates how long a caption plate stays up (calm_compose.read_hold_s: the LAST sentence of a line, from the text alone). The animatic then measures the REAL
-plates (real Thmanyah widths, real word timing, sentence merging). When a plate is up for less than a reader needs (CAP-READING-SPEED / CAP-READ-TIME) the
+plates (real NJ-Font widths, real word timing, sentence merging). When a plate is up for less than a reader needs (CAP-READING-SPEED / CAP-READ-TIME) the
 fix text has always said "the plan adds a pause or the writer shortens the line"; this module does the plan's half by itself, from the measurement:
 
   the plate that is short is the LAST sentence of its line   -> `hold`: the scene is held that much longer AFTER the line (the next voice moves later; the shot holds its last frame)

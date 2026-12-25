@@ -1,6 +1,6 @@
 # 🖋️ Sketch stage: the art book
 
-Starts only when the bible of the piece is approved (writing stage). Output: black-and-white ink sheets per character and world, and the **Art Book** tab (`previews/index.html#artbook`) for the owner. Black, white and greys only; Thmanyah for every word.
+Starts only when the bible of the piece is approved (writing stage). Output: black-and-white ink sheets per character and world, and the **Art Book** tab (`previews/index.html#artbook`) for the owner. Black, white and greys only; NJ-Font for every word.
 
 ## 🧭 Steps
 

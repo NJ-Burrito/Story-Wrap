@@ -4,7 +4,7 @@
   - 1080x1920 (a Reel cover), every piece of content inside the centre 3:4 crop (1080x1440, y 240..1680) that the profile grid shows;
   - the episode's strongest drawn frame full bleed: the first scene with an `event` in calm-plan.json (fallback: the first scene), a frame at 60 % of its rendered shot;
   - a dark gradient band under the text, the episode numeral big (Arabic-Indic digits), a 1 to 3 word hook (plan `cover_hook`, fallback the first clause of `post_caption`),
-    the series name small: always in the SAME place, SAME colours (cream text, one gold accent), Thmanyah only, no tashkeel;
+    the series name small: always in the SAME place, SAME colours (cream text, one gold accent), NJ-Font only, no tashkeel;
   - readable at grid size (a 360 px wide tile): numeral >= 250 px, hook >= 90 px, series >= 48 px at 1080 px width.
 
 The assembled episode starts on this poster (calm_compose.stage_assemble holds it for POSTER_HOLD_S, then fades into the normal opening) so frame 0 is never black;
@@ -134,10 +134,10 @@ def poster_html(bg_uri: str, numeral: str, hook: str, series: str) -> str:
         x0, y0, x1, y1, px = BOXES[name]
         return f"#{name}{{position:absolute;left:{x0}px;top:{y0}px;width:{x1 - x0}px;height:{y1 - y0}px;font-size:{px}px;{css}}}"
     css = (CCARD.font_css() + f"*{{margin:0;padding:0;box-sizing:border-box}}html,body{{width:{W}px;height:{H}px;background:{INK};overflow:hidden}}"
-           f"body{{direction:rtl;font-family:'thmanyahsans';color:{CREAM}}}"
+           f"body{{direction:rtl;font-family:'njsans';color:{CREAM}}}"
            f"#bg{{position:absolute;inset:0;width:{W}px;height:{H}px;object-fit:cover}}"
            f"#band{{position:absolute;left:0;right:0;top:{BAND_TOP}px;bottom:0;background:linear-gradient(to bottom,rgba(11,9,7,0) 0%,rgba(11,9,7,.78) 42%,rgba(11,9,7,.94) 100%)}}"
-           + abs_("numeral", f"font-family:'thmanyahserifdisplay';font-weight:900;line-height:1;color:{GOLD};text-align:right;white-space:nowrap")
+           + abs_("numeral", f"font-family:'njserifdisplay';font-weight:700;line-height:1;color:{GOLD};text-align:right;white-space:nowrap")
            + abs_("hook", f"font-weight:900;line-height:1.2;color:{CREAM};text-align:right;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.6)")
            + abs_("series", f"font-weight:700;line-height:1.2;color:{CREAM};opacity:.88;text-align:right;white-space:nowrap"))
     return (f'<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><style>{css}</style></head><body>'
@@ -165,10 +165,10 @@ def render_poster(frame_png: Path, numeral: str, hook: str, series: str, out_png
         try:
             pg = b.new_page(viewport={"width": W, "height": H})
             pg.goto(page.as_uri())
-            specs = ("700 40px thmanyahsans", "900 40px thmanyahsans", "900 40px thmanyahserifdisplay")
+            specs = ("700 40px njsans", "900 40px njsans", "700 40px njserifdisplay")
             pg.evaluate("Promise.all(%s.map(s => document.fonts.load(s, 'هدى'))).then(() => 1)" % json.dumps(list(specs)))
             if not all(pg.evaluate(f"document.fonts.check('{s}')") for s in specs):
-                fail("POSTER-FONT", "a Thmanyah face did not load; no fallback face is allowed")
+                fail("POSTER-FONT", "an NJ face did not load; no fallback face is allowed")
             res["boxes"] = pg.evaluate("""() => ['numeral','hook','series'].map(id => { const e = document.getElementById(id), rg = document.createRange(); rg.selectNodeContents(e);
                 const r = rg.getBoundingClientRect(); return {id, x0: r.left, y0: r.top, x1: r.right, y1: r.bottom}; })""")
             pg.screenshot(path=str(out_png))

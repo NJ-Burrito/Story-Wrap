@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """CAP-ARABIC-SHAPING (the owner 2026-10-25, C1): Arabic caption words keep their joining and the outline never cuts into a letter.
-Text and pixel checks are pure; one test drives the real Chromium plate renderer when playwright and the Thmanyah fonts exist."""
+Text and pixel checks are pure; one test drives the real Chromium plate renderer when playwright and the NJ-Font files exist."""
 import sys
 from pathlib import Path
 
@@ -87,12 +87,12 @@ def _chrome_ok():
         import compose as C
         with p.sync_playwright() as pw:
             pw.chromium.launch().close()
-        return all((C.FONTS / f).is_file() for f in ("thmanyahsans-Black.woff2", "thmanyahsans-Bold.woff2", "thmanyahsans-Medium.woff2", "thmanyahserifdisplay-Black.woff2"))
+        return all((C.FONTS / f).is_file() for f in ("njsans-Black.woff2", "njsans-Bold.woff2", "njsans-Medium.woff2", "njserifdisplay-Bold.woff2"))
     except Exception:
         return False
 
 
-@pytest.mark.skipif(not _chrome_ok(), reason="playwright Chromium or Thmanyah fonts not available")
+@pytest.mark.skipif(not _chrome_ok(), reason="playwright Chromium or NJ-Font files not available")
 def test_real_chromium_plates_have_no_seams_and_the_old_stroke_method_does(tmp_path):
     import io
 

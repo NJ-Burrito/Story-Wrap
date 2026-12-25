@@ -16,7 +16,7 @@ SERIES = sw_fixtures.SERIES
 ENTRIES = json.loads((SERIES / "glossary.json").read_text(encoding="utf-8"))["entries"]
 
 MAX_W = 900
-width = lambda ws: sum(len(w) * 52 + 46 for w in ws)      # 52 px a letter, 46 px of margin a word: close to Thmanyah Black at 104 px
+width = lambda ws: sum(len(w) * 52 + 46 for w in ws)      # 52 px a letter, 46 px of margin a word: close to NJ Sans Black at 104 px
 
 
 def test_a_very_short_sentence_takes_the_next_one_along_when_both_fit():

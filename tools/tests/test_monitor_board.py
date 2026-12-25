@@ -402,4 +402,4 @@ def test_page_has_a_tab_per_platform_notes_and_no_cairo():
     assert "function platformPage" in html and "function engageCards" in html and "comments()}" in html      # Posts, Comments and Engage live inside the platform tabs
     assert "/api/note" in html and "esc(n.text)" in html
     assert all(k in html for k in ("instagram", "facebook", "youtube", "data/monitor"))
-    assert "Cairo" not in html and "—" not in html                                   # Thmanyah only; no em dashes
+    assert "Cairo" not in html and "—" not in html                                   # NJ-Font only; no em dashes

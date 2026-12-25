@@ -27,7 +27,7 @@
  "new": ["partner/pose/offer-bread@1.0"],
  "cuts": [],
  "smears": [],
- "fonts": ["700 40px thmanyahseriftext", "700 20px thmanyahsans", "500 16px thmanyahsans"],
+ "fonts": ["700 40px njseriftext", "700 20px njsans", "500 16px njsans"],
  "scene_files": ["scene/main.js"],
  "library": ["core.js", "geom2d.js", "worlds/world-a.js", "face.js", "hands.js", "actors.js", "@scene", "trace-multi.js", "bootstrap-multi.js"],
  "record": {"fps": 24, "codec": "h264_nvenc", "size": "1080x1920"},

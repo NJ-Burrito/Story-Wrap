@@ -256,7 +256,7 @@ def test_hud_strip_is_not_asked_of_an_episode_without_a_label():
 
 def test_hud_plate_html_has_the_strip_row_only_on_the_strip_plate():
     html = cc.plate_html([], [{"day": "اليوم ٢", "clock": "٩:٠٤ م", "place": "المكتب", "strip": "الحلقة ٢ · the series"}, {"day": "اليوم ٢", "clock": "٩:٠٤ م", "place": "المكتب"}])
-    assert html.count('class="strip"') == 1 and "الحلقة ٢ · the series" in html and "thmanyahsans" in html and "Cairo" not in html
+    assert html.count('class="strip"') == 1 and "الحلقة ٢ · the series" in html and "njsans" in html and "Cairo" not in html
 
 
 def test_hook_3s_voiced_line_or_declared_event():
@@ -272,8 +272,8 @@ def test_hook_3s_voiced_line_or_declared_event():
 def test_recap_card_takes_a_tag_and_keeps_two_idea_blocks_otherwise():
     c = CC.resolve("recap_card", {"line": "اخترتم:", "word": "الرف", "tag": "الحلقة ٢ · the series"})
     html = CC.card_html({**c["card"], "backdrop_png": None})
-    assert html.index("الحلقة ٢") < html.index("اخترتم") and "thmanyahsans" in html
-    box = lambda t: {"text": t, "x0": 100, "y0": 400, "x1": 900, "y1": 500, "font_px": 78, "family": "thmanyahsans", "color": "rgb(243, 237, 228)"}
+    assert html.index("الحلقة ٢") < html.index("اخترتم") and "njsans" in html
+    box = lambda t: {"text": t, "x0": 100, "y0": 400, "x1": 900, "y1": 500, "font_px": 78, "family": "njsans", "color": "rgb(243, 237, 228)"}
     meas = {"fonts_ok": True, "boxes": [box("a"), box("b"), box("c")]}
     assert CC.check_card(c["card"], meas) == []                     # a tag earns one more block
     plain = CC.resolve("recap_card", {"line": "اخترتم:", "word": "الرف"})
@@ -287,8 +287,8 @@ def test_cover_card_numeral_series_and_central_square():
     assert c["card"]["text"]["numeral"] == "٢"
     html = CC.card_html({**c["card"], "backdrop_png": None, "object_png": None})
     assert "٢" in html and "the series" in html and "border" not in html.split("<style>")[1].split("</style>")[0].split(".numeral")[1]
-    ok = {"fonts_ok": True, "boxes": [{"text": "٢", "x0": 300, "y0": 600, "x1": 780, "y1": 1100, "font_px": 520, "family": "thmanyahserifdisplay", "color": "rgb(19, 17, 14)"},
-                                      {"text": "the series", "x0": 200, "y0": 1100, "x1": 880, "y1": 1210, "font_px": 84, "family": "thmanyahsans", "color": "rgb(19, 17, 14)"}]}
+    ok = {"fonts_ok": True, "boxes": [{"text": "٢", "x0": 300, "y0": 600, "x1": 780, "y1": 1100, "font_px": 520, "family": "njserifdisplay", "color": "rgb(19, 17, 14)"},
+                                      {"text": "the series", "x0": 200, "y0": 1100, "x1": 880, "y1": 1210, "font_px": 84, "family": "njsans", "color": "rgb(19, 17, 14)"}]}
     assert CC.check_card(c["card"], ok) == []
     low = copy.deepcopy(ok)
     low["boxes"][0].update(y0=300, y1=800)                          # above the grid's central square

@@ -3,7 +3,7 @@
     python board/serve.py            (or the StoryWrap-BoardServer task from tools/register-tasks.ps1)
 
 - Binds to 127.0.0.1 only. Every POST needs the per-start token embedded in the page, so no other site can press buttons.
-- GET /            board/index.html          GET /data/*   board/data/*          GET /fonts/*   assets/fonts/* (Thmanyah)
+- GET /            board/index.html          GET /data/*   board/data/*          GET /fonts/*   assets/fonts/* (NJ-Font)
 - POST /api/reply  {id, action: approve|reject, text?}  -> ig_board.decide (a reply draft; sending is done by the Harvest task within its limits)
 - POST /api/note   {platform, post, text}              -> monitor_board.add_note (work/board/notes.jsonl; Claude reads it with `monitor_board.py notes --pending`)
 - POST /api/refresh                                     -> ig_board.write_all

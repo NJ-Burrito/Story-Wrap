@@ -13,7 +13,7 @@ characters, fonts and credentials are the user's own and are supplied through co
 1. Read `CLAUDE.md` and `pipelines/RUNBOOK.md`. Stage docs: `pipelines/DAILY.md` (the day and the templates),
    `COMPOSE.md`, `VOICE.md`, `HEAL.md`, `STAGE-GATES.md`, `CALM.md`, `AUDIENCE.md`, `LEARN.md`, `CREW.md`.
 2. Check configuration: copy `config/story-wrap.example.env` and the credential examples, fill the keys, and
-   confirm fonts exist (`SW_FONTS` or `assets/fonts/`). Nothing is shipped for these.
+   confirm the voice clip and accounts exist; NJ-Font ships in `assets/fonts/`.
 3. Check the cast: renderer characters and worlds go in `tools/render/characters/` and `tools/render/worlds/`
    (see the READMEs there).
 

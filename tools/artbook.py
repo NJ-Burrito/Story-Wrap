@@ -541,7 +541,7 @@ CSS = """/*ARTBOOK_CSS_BEGIN*/
 .ab-spread{margin:0 0 56px;padding:18px;background:var(--paper);color:var(--ink);border:4px solid var(--ink);border-radius:6px;box-shadow:8px 8px 0 var(--ink)}
 .ab-head{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;border-bottom:4px solid var(--ink);margin:0 0 16px;padding:0 0 10px}
 .ab-kick{margin:0;font-weight:900;letter-spacing:.06em;text-transform:uppercase;font-size:14px}
-.ab-title{margin:0;font-family:"thmanyahserifdisplay",serif;font-weight:900;font-size:clamp(40px,7vw,84px);line-height:1.15}
+.ab-title{margin:0;font-family:"njserifdisplay",serif;font-weight:700;font-size:clamp(40px,7vw,84px);line-height:1.15}
 .ab-sub{margin:0;font-size:18px}
 .ab-pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:18px}
 .ab-page{display:flex;flex-direction:column;gap:12px;min-width:0}
@@ -555,7 +555,7 @@ CSS = """/*ARTBOOK_CSS_BEGIN*/
 .ab-cap{margin:0;font-size:16px;line-height:1.5}
 .ab-heads{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .ab-head1{display:flex;flex-direction:column;gap:4px;min-width:0}
-.ab-emo-name{font-family:"thmanyahserifdisplay",serif;font-size:20px;text-transform:capitalize}
+.ab-emo-name{font-family:"njserifdisplay",serif;font-size:20px;text-transform:capitalize}
 .ab-props{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .ab-props li{border:2px solid var(--ink);padding:2px 10px;border-radius:999px}
 .ab-all{margin-top:18px}.ab-all summary{cursor:pointer;font-weight:700;font-size:18px;min-height:44px;display:flex;align-items:center}

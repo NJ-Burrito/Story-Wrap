@@ -27,7 +27,7 @@ class SvgCtx {
   fill(rule) { if (this.globalCompositeOperation === "destination-out") return; this._wrap(`<path d="${this.d}" fill="${this.fillStyle}"${rule === "evenodd" ? ' fill-rule="evenodd"' : ""}/>`); }
   stroke() { this._wrap(`<path d="${this.d}" fill="none" stroke="${this.strokeStyle}" stroke-width="${this.f(this.lineWidth * this.sc)}" stroke-linecap="${this.lineCap}" stroke-linejoin="${this.lineJoin}"${this.dash.length ? ` stroke-dasharray="${this.dash.map(d => this.f(d * this.sc)).join(" ")}"` : ""}/>`); }
   clip(rule) { const id = "c" + (this.nclip++); this.out.push(`<clipPath id="${id}"><path d="${this.d}"${rule === "evenodd" ? ' clip-rule="evenodd"' : ""}/></clipPath>`); this.clips = this.clips.concat(id); }
-  text(x, y, s, size, o = {}) { const p = this.T(x, y); this.out.push(`<text x="${this.f(p[0])}" y="${this.f(p[1])}" font-size="${size}" ${o.anchor ? `text-anchor="${o.anchor}"` : ""} font-family="${o.font || "thmanyahsans, sans-serif"}" fill="${o.fill || "#000"}"${o.weight ? ` font-weight="${o.weight}"` : ""}>${s}</text>`); }
+  text(x, y, s, size, o = {}) { const p = this.T(x, y); this.out.push(`<text x="${this.f(p[0])}" y="${this.f(p[1])}" font-size="${size}" ${o.anchor ? `text-anchor="${o.anchor}"` : ""} font-family="${o.font || "njsans, sans-serif"}" fill="${o.fill || "#000"}"${o.weight ? ` font-weight="${o.weight}"` : ""}>${s}</text>`); }
 }
 
 /* ===== Ink: shared ink-stroke helpers for the catalogue sheets, so every module draws ink the same way (black, white and greys only).

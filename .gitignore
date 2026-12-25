@@ -24,6 +24,7 @@ board/config.json
 assets/fonts/*.woff2
 assets/fonts/*.ttf
 assets/fonts/*.otf
+!assets/fonts/nj*.woff2
 assets/audio/
 # media
 *.mp4

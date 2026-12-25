@@ -98,7 +98,7 @@ CRITIC_QUESTIONS = [   # the 12 format questions (research/stickman-replication.
     "Q04 captions: is exactly one caption plate on screen at a time, a full sentence of up to 8 words with one highlighted word (the calm format, CLAUDE.md 2026-10-25: NOT 1 to 3 words), big, readable, inside the safe area, clear of the speaker's face, and gone before the next scene's picture appears?",
     "Q05 voices: do the characters carry the story in their own voices (10 to 15 spoken lines, at least 2 speakers answering each other) while the narrator only gives the recap, short night links and the vote question, with no dead air?",
     "Q06 HUD: is the day, clock and place present in every story scene and does the clock advance?",
-    "Q07 art: are the shots our 2D ink look (no 3D shading, no seams, hands whole, shadows flat) and is the wrapper in Thmanyah?",
+    "Q07 art: are the shots our 2D ink look (no 3D shading, no seams, hands whole, shadows flat) and is the wrapper in NJ-Font?",
     "Q08 no touch: do unrelated men and women never touch (an object or air between them)?",
     "Q09 no tashkeel: is every visible string free of tashkeel (captions, cards, HUD, post caption)?",
     "Q10 cliff: do the last story scenes darken and narrow toward a dilemma?",
