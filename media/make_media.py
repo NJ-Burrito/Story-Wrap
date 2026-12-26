@@ -47,8 +47,9 @@ def font_css():
 def logo_inline(h):
     """The dark wordmark logo, background rect removed, scaled to height h."""
     s = (BRAND / "story-wrap-logo-dark.svg").read_text(encoding="utf-8")
-    s = re.sub(r'<rect width="1600" height="512" fill="#130D0A"/>', "", s, count=1)
-    s = s.replace('width="1600" height="512"', 'width="%d" height="%d"' % (1600 * h // 512, h), 1)
+    w = int(re.search(r'viewBox="0 0 (\d+) 512"', s).group(1))  # the outlined wordmark sets the width
+    s = s.replace('<rect width="%d" height="512" fill="#130D0A"/>' % w, "", 1)
+    s = s.replace('width="%d" height="512"' % w, 'width="%d" height="%d"' % (w * h // 512, h), 1)
     return s
 
 
