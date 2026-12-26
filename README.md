@@ -215,7 +215,7 @@ One example of what you can make. It is not part of the toolkit.
 | 🏠 [Portfolio](https://nj-burrito.github.io/) | Nader's work |
 | 🧪 [QA-Wrap](https://nj-burrito.github.io/QA-Wrap/) | Browser bug-report recorder |
 | 📑 [Business-Wrap](https://nj-burrito.github.io/Business-Wrap/) | Requirements documents in Arabic and English |
-| 🧠 [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/) | A working method in 63 skills |
+| 🧠 [NJ-Kit](https://nj-burrito.github.io/NJ-Kit/) | A working method in 64 skills |
 | 🪢 [NJ-Whip](https://nj-burrito.github.io/NJ-Whip/) | An on-screen whip for Windows |
 | 💼 [Profile-Wrap](https://nj-burrito.github.io/Profile-Wrap/) | LinkedIn posts, your approval first |
 | 🧹 [NJ-Flush](https://nj-burrito.github.io/NJ-Flush/) | Free Windows RAM cleaner |
